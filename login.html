@@ -1,249 +1,37 @@
-
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="theme-color" content="#f5f5f2"/>
-  <meta name="description" content="Log in to your FreeLanzo account. Freelancer or Client is detected automatically."/>
-
-  <title>Log in — FreeLanzo</title>
-
-  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-  <link rel="stylesheet" href="styles.css"/>
-  <link rel="stylesheet" href="auth.css"/>
-  <link rel="stylesheet" href="preferences.css"/>
-
-  <script type="module" src="auth-pages.js"></script>
-  <script type="module" src="ui-preferences.js"></script>
-</head>
-
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f5f5f2" name="theme-color"/>
+<meta content="Log in to your FreeLanzo account. Freelancer or Client is detected automatically." name="description"/>
+<title>Log in — FreeLanzo</title>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="styles.css" rel="stylesheet"/>
+<link href="auth.css" rel="stylesheet"/>
+<script src="js/auth-pages.js" type="module"></script>
+<link href="preferences.css" rel="stylesheet"/><script src="js/ui-preferences.js" type="module"></script></head>
 <body class="subpage" data-page="login">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="auth-topbar">
+<div class="container auth-topbar-inner">
+<a aria-label="FreeLanzo home" class="brand" href="index.html"><img alt="" height="44" src="assets/freelanzo-logo.svg" width="44"/><span class="brand-wordmark">FreeLanzo</span></a>
+<a class="back-link" href="index.html"><span aria-hidden="true">←</span> Back to home</a>
+</div>
+</header>
+<main class="auth-layout" id="main"><section aria-labelledby="auth-heading" class="auth-panel"><div class="auth-panel-inner"><div class="auth-kicker"><span class="red-block"></span> YOUR WORK STARTS HERE</div><h1 id="auth-heading">Welcome back<span class="accent-dot">.</span></h1><p class="auth-subtitle">Sign in with your email or Google. Your account type is detected automatically.</p><form class="auth-form" data-action="email-login" id="login-form" novalidate="">
 
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="auth-topbar">
-    <div class="container auth-topbar-inner">
-      <a class="brand" href="index.html" aria-label="FreeLanzo home">
-        <img src="freelanzo-logo.svg" alt="" width="44" height="44"/>
-        <span class="brand-wordmark">FreeLanzo</span>
-      </a>
-
-      <a class="back-link" href="index.html">
-        <span aria-hidden="true">←</span> Back
-      </a>
-    </div>
-  </header>
-
-  <main class="auth-layout" id="main">
-    <section class="auth-panel" aria-labelledby="auth-heading">
-      <div class="auth-panel-inner">
-
-        <div class="auth-kicker">
-          <span class="red-block"></span>
-          YOUR WORK STARTS HERE
-        </div>
-
-        <h1 id="auth-heading">
-          Welcome back<span class="accent-dot">.</span>
-        </h1>
-
-        <p class="auth-subtitle">
-          Sign in with your email or Google.
-          Your account type is detected automatically.
-        </p>
-
-        <form
-          class="auth-form"
-          id="login-form"
-          data-action="email-login"
-          novalidate
-        >
-
-          <div class="form-field">
-            <label for="login-email">
-              Email address <span class="field-required">*</span>
-            </label>
-
-            <input
-              type="email"
-              id="login-email"
-              name="email"
-              placeholder="you@example.com"
-              autocomplete="email"
-              maxlength="254"
-              required
-            />
-          </div>
-
-          <div class="form-field">
-            <label for="login-password">
-              Password <span class="field-required">*</span>
-            </label>
-
-            <div class="password-wrap">
-              <input
-                type="password"
-                id="login-password"
-                name="login-password"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                required
-              />
-
-              <button
-                type="button"
-                class="toggle-password"
-                data-password-target="login-password"
-                aria-label="Show password"
-                aria-pressed="false"
-              >
-                <span class="eye-icon" aria-hidden="true">◉</span>
-                <span class="toggle-label">Show</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="form-between">
-            <label class="check-line">
-              <input
-                type="checkbox"
-                name="remember"
-                id="remember-me"
-              />
-              <span>Remember me</span>
-            </label>
-
-            <a class="text-link-small" href="reset-password.html">
-              Forgot password?
-            </a>
-          </div>
-
-          <p class="field-hint remember-hint">
-            Remember me keeps you signed in after closing the browser.
-            Without it, the session ends when the tab or window closes.
-          </p>
-
-          <label class="check-line terms-line">
-            <input
-              type="checkbox"
-              id="login-terms"
-              name="terms"
-              required
-            />
-
-            <span>
-              I agree to the
-              <a href="terms.html" target="_blank" rel="noopener noreferrer">
-                Terms &amp; Conditions
-              </a>
-              and
-              <a href="privacy.html" target="_blank" rel="noopener noreferrer">
-                Privacy Notice
-              </a>.
-            </span>
-          </label>
-
-          <div
-            id="form-message"
-            class="form-message"
-            role="status"
-            aria-live="polite"
-            hidden
-          ></div>
-
-          <button
-            type="submit"
-            class="btn btn-primary auth-primary"
-            data-loading-text="Logging in…"
-          >
-            Log in <span aria-hidden="true">→</span>
-          </button>
-
-        </form>
-
-        <div class="social-separator">
-          <span>or</span>
-        </div>
-
-        <button
-          type="button"
-          class="google-button"
-          id="google-login"
-          data-action="google-login"
-        >
-          <span class="google-mark" aria-hidden="true">G</span>
-          Continue with Google
-        </button>
-
-        <p class="switch-copy">
-          New to FreeLanzo?
-          <a href="signup.html">Create an account →</a>
-        </p>
-
-      </div>
-    </section>
-
-    <aside
-      class="auth-art"
-      aria-label="FreeLanzo creative work illustration"
-    >
-      <div class="auth-art-grid" aria-hidden="true"></div>
-
-      <div class="art-top-note">
-        FREELANZO / MADE FOR MAKERS
-      </div>
-
-      <div class="art-stage">
-        <div class="art-slab slab-one"></div>
-        <div class="art-slab slab-two"></div>
-
-        <div class="art-portfolio">
-          <div class="art-portfolio-top">
-            <span>MY SPACE</span>
-            <span>↗</span>
-          </div>
-
-          <div class="art-portfolio-mark">
-            <img
-              src="freelanzo-monogram.svg"
-              alt=""
-              width="180"
-              height="116"
-            />
-          </div>
-
-          <div class="art-portfolio-bottom">
-            <span>IDEAS TO IMPACT.</span>
-            <span>001 / 015</span>
-          </div>
-        </div>
-
-        <span class="art-sticker art-sticker-top">
-          01 CREATE
-        </span>
-
-        <span class="art-sticker art-sticker-bottom">
-          ◉ CONNECT
-        </span>
-      </div>
-
-      <div class="art-bottom-copy">
-        <strong>GOOD WORK IS BETTER TOGETHER.</strong>
-        <p>One place to showcase, discover, and connect.</p>
-      </div>
-    </aside>
-  </main>
-
-  <footer class="auth-footer">
-    <span>© 2026 FreeLanzo</span>
-
-    <span>
-      <a href="terms.html">Terms</a>
-      ·
-      <a href="privacy.html">Privacy</a>
-    </span>
-  </footer>
-
+<div class="form-field"><label for="login-email">Email address <span class="field-required">*</span></label><input autocomplete="email" id="login-email" maxlength="254" name="email" placeholder="you@example.com" required="" type="email"/></div>
+<div class="form-field"><label for="login-password">Password <span class="field-required">*</span></label><div class="password-wrap"><input autocomplete="current-password" id="login-password" name="login-password" placeholder="Enter your password" required="" type="password"/><button aria-label="Show password" aria-pressed="false" class="toggle-password" data-password-target="login-password" type="button"><span aria-hidden="true" class="eye-icon">◉</span> <span class="toggle-label">Show</span></button></div></div>
+<div class="form-between"><label class="check-line"><input id="remember-me" name="remember" type="checkbox"/><span>Remember me</span></label><a class="text-link-small" href="reset-password.html">Forgot password?</a></div>
+<p class="field-hint remember-hint">Remember me keeps you signed in after closing the browser. Without it, the session ends when the tab or window closes.</p>
+<label class="check-line terms-line"><input id="login-terms" name="terms" required="" type="checkbox"/><span>I agree to the <a href="terms.html" rel="noopener noreferrer" target="_blank">Terms &amp; Conditions</a> and <a href="privacy.html" rel="noopener noreferrer" target="_blank">Privacy Notice</a>.</span></label>
+<div aria-live="polite" class="form-message" hidden="" id="form-message" role="status"></div>
+<button class="btn btn-primary auth-primary" data-loading-text="Logging in…" type="submit">Log in <span aria-hidden="true">→</span></button>
+</form>
+<div class="social-separator"><span>or</span></div><button class="google-button" data-action="google-login" id="google-login" type="button"><span aria-hidden="true" class="google-mark">G</span> Continue with Google</button><p class="switch-copy">New to FreeLanzo? <a href="signup.html">Create an account →</a></p></div></section>
+<aside aria-label="FreeLanzo creative work illustration" class="auth-art"><div aria-hidden="true" class="auth-art-grid"></div><div class="art-top-note">FREELANZO / MADE FOR MAKERS</div><div class="art-stage"><div class="art-slab slab-one"></div><div class="art-slab slab-two"></div><div class="art-portfolio"><div class="art-portfolio-top"><span>MY SPACE</span><span>↗</span></div><div class="art-portfolio-mark"><img alt="" height="116" src="assets/freelanzo-monogram.svg" width="180"/></div><div class="art-portfolio-bottom"><span>IDEAS TO IMPACT.</span><span>001 / 015</span></div></div><span class="art-sticker art-sticker-top">01  CREATE</span><span class="art-sticker art-sticker-bottom">◉  CONNECT</span></div><div class="art-bottom-copy"><strong>GOOD WORK IS BETTER TOGETHER.</strong><p>One place to showcase, discover, and connect.</p></div></aside></main>
+<footer class="auth-footer"><span>© 2026 FreeLanzo</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span></footer>
 </body>
 </html>

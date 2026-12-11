@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "name": "freelanzo-phase-4-3-tests",
+  "version": "4.3.0",
+  "type": "module",
+  "scripts": {
+    "test:rules": "firebase emulators:exec --only firestore --project freelanzo-phase43-tests \"node --test tests/firestore-rules.test.mjs\"",
+    "test:structure": "python tests/structure-check.py"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.10.0",
+    "firebase-tools": "^14.0.0"
+  }
+}

@@ -77,7 +77,80 @@ clearSearch.addEventListener("click", () => {
 
 document.getElementById("current-year").textContent = new Date().getFullYear();
 
-// Category cards and their authentication-aware routing are managed exclusively
-// by category-navigation.js (loaded as a module by index.html).
-// Do not attach a second category-card click handler here: it can falsely
-// show Login / Sign Up before Firebase has restored an existing session.
+
+// Phase 3.2 guest-safe category navigation.
+// This runs as a NORMAL deferred script, independently of Firebase imports.
+// Therefore unauthenticated visitors never fall through to dashboard.html
+// when the Firebase module is unavailable, slow, or blocked by an extension.
+const categoryNotice = document.getElementById("category-auth-notice");
+const categoryNoticeHeading = document.getElementById("category-auth-heading");
+const categoryNoticeLogin = document.getElementById("category-auth-login");
+const categoryNoticeSignup = document.getElementById("category-auth-signup");
+const categoryNoticeClose = document.getElementById("category-auth-close");
+// Category identity must come from the stable English URL parameter, never
+// from translated visible card titles (Hindi/Marathi must work identically).
+function canonicalCategory(card) {
+  return new URL(card.href, location.href).searchParams.get("category") || "";
+}
+const allowedCategoryNames = new Set(categoryCards.map(canonicalCategory).filter(Boolean));
+const categoryAuthState = { ready: false, signedIn: false, pending: null };
+
+function categoryLink(filename, category) {
+  const url = new URL(filename, location.href);
+  url.searchParams.set("category", category);
+  if (filename === "dashboard.html") url.searchParams.set("view", "explore");
+  return url.href;
+}
+
+function showCategoryLoginNotice(category) {
+  if (!allowedCategoryNames.has(category)) return;
+  categoryNoticeHeading.textContent = `Sign up or log in to see ${category} freelancers.`;
+  categoryNoticeLogin.href = categoryLink("login.html", category);
+  categoryNoticeSignup.href = categoryLink("signup.html", category);
+  categoryNotice.hidden = false;
+  categoryNotice.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "nearest"
+  });
+  categoryNoticeHeading.focus({ preventScroll: true });
+}
+
+function navigateToCategory(category) {
+  if (!allowedCategoryNames.has(category)) return;
+  window.location.assign(categoryLink("dashboard.html", category));
+}
+
+// The Firebase module only reports whether an authenticated session exists.
+// It does NOT control the guest fallback or own the category click listeners.
+window.addEventListener("freelanzo:category-auth-state", event => {
+  categoryAuthState.ready = true;
+  categoryAuthState.signedIn = event.detail?.signedIn === true;
+  if (categoryAuthState.signedIn && categoryAuthState.pending) {
+    navigateToCategory(categoryAuthState.pending);
+  }
+});
+
+categoryCards.forEach(card => card.addEventListener("click", event => {
+  // Modified clicks retain the safe home-page fallback in href.
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const category = canonicalCategory(card);
+  if (!allowedCategoryNames.has(category)) return;
+  categoryAuthState.pending = category;
+  if (categoryAuthState.signedIn) navigateToCategory(category);
+  else showCategoryLoginNotice(category);
+}));
+
+categoryNoticeClose?.addEventListener("click", () => {
+  categoryAuthState.pending = null;
+  categoryNotice.hidden = true;
+});
+
+// Native fallback links and "Open in new tab" lead back to home, not to the
+// dashboard router. Signed-in users are routed after Firebase initializes.
+const requestedCategoryParams = new URLSearchParams(location.search);
+const requestedCategory = requestedCategoryParams.get("category");
+if (requestedCategoryParams.get("authNotice") === "1" && allowedCategoryNames.has(requestedCategory)) {
+  categoryAuthState.pending = requestedCategory;
+  showCategoryLoginNotice(requestedCategory);
+}
