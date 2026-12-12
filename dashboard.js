@@ -9,6 +9,7 @@ import {
   serverTimestamp, setDoc, updateDoc, where, writeBatch
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 import { auth, db } from "./firebase.js";
+import { safeExternalUrl } from "./safe-external-url.js";
 import { AVATAR_MIN_BYTES, AVATAR_MAX_BYTES, AVATAR_ORIGINAL_MAX_BYTES, isAvatarUrl, optimizeAvatar, renderAvatar, uploadAvatar } from "./avatar.js";
 import { selectAvatarCrop } from "./avatar-crop.js";
 import { initializeMessaging, activateMessaging, beginChatWithFreelancer } from "./messaging.js";
@@ -25,7 +26,7 @@ function hideContactDetails(value) {
 }
 function safePublicProjectUrl(url) {
   const value = String(url || "");
-  return hideContactDetails(value) === value ? value : "";
+  return hideContactDetails(value) === value ? (safeExternalUrl(value) || "") : "";
 }
 const categories = ["Web Development", "Graphic Design", "Mobile App Development", "Digital Marketing", "Video Editing", "Writing & Translation", "Data Science & Analytics", "AI & Machine Learning", "UI/UX Design", "Photography", "Cybersecurity", "3D Design & Animation", "Virtual Assistance", "Business & Consulting", "Education & Tutoring"];
 const $ = selector => document.querySelector(selector);
@@ -152,12 +153,6 @@ function notify(message, success = false) {
   noticeTimer = setTimeout(() => { bar.hidden = true; }, 6500);
 }
 function setText(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
-function safeExternalUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
-  } catch { return null; }
-}
 function node(tag, className = "", content) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -248,8 +243,8 @@ function renderPortfolios() {
     actions.append(edit, remove);
     const url = safeExternalUrl(item.projectUrl);
     if (url) {
-      const link = node("a", "", "Open project ↗");
-      link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
+      const link = node("a", "", `Open external project (${new URL(url).hostname}) ↗`);
+      link.href = url; link.target = "_blank"; link.rel = "ugc noopener noreferrer";
       actions.append(link);
     }
     card.append(actions);
@@ -277,7 +272,7 @@ async function savePortfolio(event) {
   const category = form.elements.category.value;
   const projectUrl = form.elements.projectUrl.value.trim();
   if (!title || !description || !categories.includes(category)) { notify("Enter a title, description, and valid category."); return; }
-  if (projectUrl && !safeExternalUrl(projectUrl)) { notify("Project links must start with https:// or http://."); return; }
+  if (projectUrl && !safeExternalUrl(projectUrl)) { notify("Enter a valid HTTPS project link without embedded credentials."); return; }
   if (!state.editId && state.portfolios.length >= 90) { notify("For this project, you can display up to 90 portfolio items."); return; }
   const payload = { title, description, category, projectUrl, updatedAt: serverTimestamp() };
   const button = $("#portfolio-save");

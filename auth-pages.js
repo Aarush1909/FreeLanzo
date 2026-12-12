@@ -167,8 +167,8 @@ async function verifyAccountRole(user, { discardNewGoogleLogin = false } = {}) {
 async function loginWithEmail(form) {
   acceptedTerms();
   if (!formValid(form)) return;
-  const email = cleanEmail(form.querySelector('[name="email"]').value);
-  const password = form.querySelector('[name="login-password"]').value;
+  const email = cleanEmail(form.querySelector('input[type="email"]').value);
+  const password = document.getElementById("login-password").value;
   const remembered = document.getElementById("remember-me").checked;
   await setPersistence(auth, remembered ? browserLocalPersistence : browserSessionPersistence);
   const credentials = await signInWithEmailAndPassword(auth, email, password);
@@ -188,8 +188,8 @@ async function signupWithEmail(form) {
   const role = selectedRole();
   acceptedTerms();
   if (!formValid(form)) return;
-  const name = form.querySelector('[name="displayName"]').value.trim();
-  const email = cleanEmail(form.querySelector('[name="email"]').value);
+  const name = document.getElementById("signup-name").value.trim();
+  const email = cleanEmail(form.querySelector('input[type="email"]').value);
   const password = document.getElementById("signup-password").value;
   const confirmation = document.getElementById("signup-confirm").value;
   if (name.length < 2) throw clientError("Please enter your full name (at least 2 characters).");
@@ -244,7 +244,7 @@ async function signupWithGoogle() {
 }
 async function resetPassword(form) {
   if (!formValid(form)) return;
-  const email = cleanEmail(form.querySelector('[name="email"]').value);
+  const email = cleanEmail(form.querySelector('input[type="email"]').value);
   await sendPasswordResetEmail(auth, email);
   displayMessage("If this address is eligible for password reset, a link will arrive in its inbox. Also check spam.", "success");
   form.reset();
@@ -277,6 +277,18 @@ document.querySelectorAll('button[data-action^="google-"]').forEach(button => {
   button.addEventListener("click", () => runAction(button,
     button.dataset.action === "google-login" ? loginWithGoogle : signupWithGoogle));
 });
+
+// Enable interaction only after all authentication handlers have been installed.
+// No email or password field has a name, so native form serialization omits it.
+// Vercel also blocks native form submissions via Content-Security-Policy.
+document.querySelectorAll("form[data-action]").forEach(form => {
+  form.inert = false;
+  const submit = form.querySelector('[type="submit"]');
+  if (submit) submit.disabled = false;
+});
+document.querySelectorAll('button[data-action^="google-"]').forEach(button => { button.disabled = false; });
+const startupNotice = document.getElementById("auth-startup");
+if (startupNotice) startupNotice.hidden = true;
 
 if (page === "dashboard") {
   onAuthStateChanged(auth, async user => {
