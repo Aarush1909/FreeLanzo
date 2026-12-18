@@ -75,6 +75,23 @@ test('Phase 4.3 Firestore rule permissions', async () => {
     const F = env.authenticatedContext(UID.freelancer, { email: 'freelancer@example.test', email_verified: true }).firestore();
     const X = env.authenticatedContext(UID.third, { email: 'third@example.test', email_verified: true }).firestore();
 
+    const privateRef = doc(F, 'users', UID.freelancer, 'portfolios', 'demo');
+    const publicRef = doc(F, 'publicFreelancers', UID.freelancer, 'projects', 'demo');
+    const project = { title:'Veyro', category:'Web Development', description:'Portfolio',
+      projectUrl:'https://example.com/', createdAt:new Date(), updatedAt:new Date() };
+    await assertSucceeds(setDoc(privateRef, project));
+    const projectUrls = Array.from({length: 120}, (_, i) => 'https://example.com/' + i);
+    const edits = writeBatch(F);
+    edits.update(privateRef, {projectUrls});
+    edits.set(publicRef, {...project, projectUrls});
+    await assertSucceeds(edits.commit());
+    await assertFails(updateDoc(privateRef, {projectUrls: 'wrong type'}));
+    await assertFails(updateDoc(doc(C, privateRef.path), {projectUrls: []}));
+    await assertFails(getDoc(doc(C, privateRef.path)));
+    assert.equal((await getDoc(doc(C, publicRef.path))).data().projectUrls.length, 120);
+    await assertSucceeds(updateDoc(doc(F,'users',UID.freelancer), {skills:'Skill, '.repeat(50),updatedAt:new Date()}));
+    await assertFails(updateDoc(doc(F,'users',UID.freelancer), {skills:'x'.repeat(2001)}));
+
     // Only members read the shared conversation / chat / offer.
     await assertSucceeds(getDoc(doc(C, 'conversations', cid)));
     await assertSucceeds(getDoc(doc(F, 'conversations', cid)));

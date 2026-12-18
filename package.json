@@ -1,11 +1,12 @@
 {
   "private": true,
-  "name": "veyro-phase-4-3-tests",
-  "version": "4.3.0",
+  "name": "veyro",
+  "version": "5.5.0",
   "type": "module",
   "scripts": {
     "test:rules": "firebase emulators:exec --only firestore --project veyro-phase43-tests \"node --test firestore-rules.test.mjs\"",
-    "test:structure": "python structure-check.py"
+    "test:structure": "python structure-check.py",
+    "build": "node build.mjs"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^4.0.1",

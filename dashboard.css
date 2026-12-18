@@ -333,3 +333,20 @@
 
 .chat-shell{--muted:#555950}
 html[data-theme="dark"] .chat-shell{--muted:#bcbfb6}
+
+/* Skill selector and portfolio links */
+#chosen-skills,.project-destinations{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+#chosen-skills:empty{display:none}
+.entry-row{display:flex;align-items:center;gap:8px;min-width:0}
+.entry-row input{min-width:0;flex:1}
+#link-rows{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+#add-link,.entry-row button,#chosen-skills button,.project-destinations a{
+  background:transparent;border:1px solid currentColor;color:inherit;
+  font:700 12px/1.4 'Courier New',monospace;padding:10px 12px;cursor:pointer;overflow-wrap:anywhere}
+#add-link{align-self:flex-start;border-style:dashed}
+#chosen-skills button{padding:7px 10px;border-radius:22px}
+.project-destinations{margin-top:14px}
+.project-destinations a{max-width:100%;padding:8px 10px}
+#add-link:hover,.entry-row button:hover,#chosen-skills button:hover,.project-destinations a:hover{background:#ff776d;color:#111211}
+.dash-field small{font-size:12px;line-height:1.5}
+.skill-tags span{overflow-wrap:anywhere;max-width:100%}

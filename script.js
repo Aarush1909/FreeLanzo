@@ -1,3 +1,4 @@
+import {groups} from "./skills.js";
 "use strict";
 
 // Veyro: landing-page navigation and category search.
@@ -11,6 +12,15 @@ const heroSearchForm = document.getElementById("hero-search-form");
 const heroSearchInput = document.getElementById("hero-search-input");
 const categoryCards = Array.from(document.querySelectorAll(".category-card"));
 const noResults = document.getElementById("no-results");
+for (const card of categoryCards) {
+  const skills = groups[canonicalCategory(card)] || [];
+  card.dataset.skills = skills.join(" ");
+  if (skills.length) {
+    const summary = card.querySelector("p");
+    summary.dataset.noTranslate = "";
+    summary.textContent = skills.join(" · ");
+  }
+}
 const categoryCount = document.getElementById("category-count");
 const clearSearch = document.getElementById("clear-search");
 function closeMenu() {
@@ -45,7 +55,7 @@ function filterCategories(searchText) {
   let visibleCount = 0;
 
   categoryCards.forEach(card => {
-    const searchable = normalize(card.dataset.category + " " + card.querySelector("h3").textContent);
+    const searchable = normalize(card.dataset.category + " " + card.querySelector("h3").textContent + " " + card.dataset.skills);
     const visible = terms.every(term => searchable.includes(term));
     card.hidden = !visible;
     if (visible) visibleCount += 1;

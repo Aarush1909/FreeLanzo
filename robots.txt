@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://veryo.vercel.app/sitemap.xml

@@ -26,7 +26,7 @@ service cloud.firestore {
         request.resource.data.get('bio', '') is string &&
         request.resource.data.get('bio', '').size() <= 800 &&
         request.resource.data.get('skills', '') is string &&
-        request.resource.data.get('skills', '').size() <= 180 &&
+        request.resource.data.get('skills', '').size() <= 2000 &&
         request.resource.data.get('category', '') is string &&
         request.resource.data.get('category', '').size() <= 60 &&
         validAvatar(request.resource.data.get('avatarURL', '')) &&
@@ -41,6 +41,7 @@ service cloud.firestore {
         data.category.size() > 0 && data.category.size() <= 60 &&
         data.description is string &&
         data.description.size() > 0 && data.description.size() <= 700 &&
+        data.get('projectUrls', []) is list &&
         data.projectUrl is string && data.projectUrl.size() <= 500 &&
         data.createdAt is timestamp && data.updatedAt is timestamp;
     }
@@ -131,12 +132,12 @@ service cloud.firestore {
         allow get: if isOwner(uid);
         allow list: if isOwner(uid) && request.query.limit <= 100;
         allow create: if freelancerOwner(uid) &&
-          request.resource.data.keys().hasOnly(portfolioKeys()) &&
+          request.resource.data.keys().hasOnly(portfolioKeys().concat(['projectUrls'])) &&
           request.resource.data.keys().hasAll(portfolioKeys()) &&
           validPortfolio(request.resource.data);
         allow update: if freelancerOwner(uid) &&
           request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-            'title', 'category', 'description', 'projectUrl', 'updatedAt'
+            'title', 'category', 'description', 'projectUrl', 'projectUrls', 'updatedAt'
           ]) && validPortfolio(request.resource.data);
         allow delete: if freelancerOwner(uid);
       }
@@ -160,7 +161,7 @@ service cloud.firestore {
           (isOwner(uid) ||
             get(/databases/$(database)/documents/publicFreelancers/$(uid)).data.published == true);
         allow create, update: if freelancerOwner(uid) &&
-          request.resource.data.keys().hasOnly(portfolioKeys()) &&
+          request.resource.data.keys().hasOnly(portfolioKeys().concat(['projectUrls'])) &&
           request.resource.data.keys().hasAll(portfolioKeys()) &&
           validPortfolio(request.resource.data);
         allow delete: if freelancerOwner(uid);

@@ -1,3 +1,5 @@
+import {categories, matchesCategory, splitSkills, installSkills} from "./skills.js";
+import {linksOf, linkFields, showLinks, resetLinks, readLinks} from "./project-links.js";
 /* Veyro Phase 3 workspace. Real Firebase data, no demo accounts/messages. */
 import {
   onAuthStateChanged, signOut, deleteUser, reauthenticateWithPopup,
@@ -27,7 +29,6 @@ function safePublicProjectUrl(url) {
   const value = String(url || "");
   return hideContactDetails(value) === value ? value : "";
 }
-const categories = ["Web Development", "Graphic Design", "Mobile App Development", "Digital Marketing", "Video Editing", "Writing & Translation", "Data Science & Analytics", "AI & Machine Learning", "UI/UX Design", "Photography", "Cybersecurity", "3D Design & Animation", "Virtual Assistance", "Business & Consulting", "Education & Tutoring"];
 const $ = selector => document.querySelector(selector);
 const userDocument = () => doc(db, "users", state.user.uid);
 const publicDocument = () => doc(db, "publicFreelancers", state.user.uid);
@@ -152,12 +153,6 @@ function notify(message, success = false) {
   noticeTimer = setTimeout(() => { bar.hidden = true; }, 6500);
 }
 function setText(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
-function safeExternalUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
-  } catch { return null; }
-}
 function node(tag, className = "", content) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -246,12 +241,7 @@ function renderPortfolios() {
     const edit = node("button", "", "Edit"); edit.type = "button"; edit.dataset.portfolioEdit = item.id;
     const remove = node("button", "delete-button", "Delete"); remove.type = "button"; remove.dataset.portfolioDelete = item.id;
     actions.append(edit, remove);
-    const url = safeExternalUrl(item.projectUrl);
-    if (url) {
-      const link = node("a", "", "Open project ↗");
-      link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
-      actions.append(link);
-    }
+    showLinks(card, item);
     card.append(actions);
     wrap.append(card);
   }
@@ -259,6 +249,7 @@ function renderPortfolios() {
 function resetPortfolioForm() {
   state.editId = null;
   $("#portfolio-form")?.reset();
+  resetLinks();
   setText("portfolio-form-title", "Add a project");
   setText("portfolio-save", "Add project ↗");
   $("#portfolio-cancel").hidden = true;
@@ -266,7 +257,7 @@ function resetPortfolioForm() {
 function publicProjectFields(item) {
   // Do not copy user IDs, email, phone, private profile fields, or permissions.
   return { title: hideContactDetails(item.title), category: item.category, description: hideContactDetails(item.description),
-    projectUrl: safePublicProjectUrl(item.projectUrl), createdAt: item.createdAt, updatedAt: item.updatedAt };
+    ...linkFields(linksOf(item).filter(safePublicProjectUrl)), createdAt: item.createdAt, updatedAt: item.updatedAt };
 }
 async function savePortfolio(event) {
   event.preventDefault();
@@ -275,11 +266,11 @@ async function savePortfolio(event) {
   const title = form.elements.title.value.trim();
   const description = form.elements.description.value.trim();
   const category = form.elements.category.value;
-  const projectUrl = form.elements.projectUrl.value.trim();
+  const links = readLinks();
+  if (!links) return;
   if (!title || !description || !categories.includes(category)) { notify("Enter a title, description, and valid category."); return; }
-  if (projectUrl && !safeExternalUrl(projectUrl)) { notify("Project links must start with https:// or http://."); return; }
   if (!state.editId && state.portfolios.length >= 90) { notify("For this project, you can display up to 90 portfolio items."); return; }
-  const payload = { title, description, category, projectUrl, updatedAt: serverTimestamp() };
+  const payload = { title, description, category, ...linkFields(links), updatedAt: serverTimestamp() };
   const button = $("#portfolio-save");
   const activity = beginActivity(button, localized("Saving portfolio project…", "पोर्टफोलियो प्रोजेक्ट सेव हो रहा है…", "पोर्टफोलिओ प्रकल्प सेव्ह होत आहे…"), "Saving…");
   try {
@@ -319,7 +310,8 @@ async function handlePortfolioClick(event) {
   if (edit) {
     state.editId = id;
     const form = $("#portfolio-form");
-    for (const key of ["title", "description", "category", "projectUrl"]) form.elements[key].value = found[key] || "";
+    for (const key of ["title", "description", "category"]) form.elements[key].value = found[key] || "";
+    resetLinks(found);
     setText("portfolio-form-title", "Edit project");
     setText("portfolio-save", "Save changes ↗");
     $("#portfolio-cancel").hidden = false;
@@ -352,7 +344,7 @@ async function saveProfile(event) {
   if (displayName.length < 2) { notify("Display name must have at least two characters."); return; }
   const updates = { displayName, headline, bio, location: locationText, updatedAt: serverTimestamp() };
   if (ROLE === "freelancer") {
-    const skills = form.elements.skills.value.split(",").map(s => s.trim()).filter(Boolean).slice(0, 8);
+    const skills = splitSkills(form.elements.skills.value);
     const category = form.elements.category.value;
     if (category && !categories.includes(category)) { notify("Choose a valid category."); return; }
     if (skills.some(skill => skill.length > 40)) { notify("Keep each skill under 40 characters."); return; }
@@ -454,7 +446,7 @@ function renderFreelancers() {
   const skill = ($("#explore-skill")?.value || "").trim().toLowerCase();
   const experience = $("#explore-experience")?.value || "";
   const availability = $("#explore-availability")?.value || "";
-  const matches = state.freelancers.filter(f => (!category || f.category === category) &&
+  const matches = state.freelancers.filter(f => matchesCategory(f, category) &&
     (!experience || f.experienceLevel === experience) &&
     (!availability || f.availability === availability) &&
     (!skill || String(f.skills || "").toLowerCase().includes(skill)) &&
@@ -480,7 +472,7 @@ function renderFreelancers() {
       const meta = node("p", "freelancer-meta", [freelancer.experienceLevel, freelancer.availability === "Available" ? "Available for work" : freelancer.availability === "Busy" ? "Currently busy" : ""].filter(Boolean).join(" · "));
       card.append(meta);
     }
-    const skills = (freelancer.skills || "").split(",").map(s => s.trim()).filter(Boolean).slice(0, 8);
+    const skills = splitSkills(freelancer.skills);
     if (skills.length) {
       const tags = node("div", "skill-tags");
       skills.forEach(skill => tags.append(node("span", "", skill)));
@@ -968,6 +960,8 @@ onAuthStateChanged(auth, async user => {
     state.profile = snap.data();
     state.loaded = true;
     populateProfile();
+    installSkills();
+    if (ROLE === "freelancer") resetLinks();
     if (selectedCategory) $("#explore-category").value = selectedCategory;
     attachEvents();
     initializeMessaging({ uid: user.uid, role: ROLE, displayName: state.profile.displayName || user.displayName || "Member" });
