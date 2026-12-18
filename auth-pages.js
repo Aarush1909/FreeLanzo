@@ -147,11 +147,11 @@ async function verifyAccountRole(user, { discardNewGoogleLogin = false } = {}) {
     } else {
       await signOut(auth);
     }
-    throw clientError("No Veyro account was found for this sign-in. Please use Sign up to create an account.");
+    throw clientError("No Veryo account was found for this sign-in. Please use Sign up to create an account.");
   }
   if (!accountRoles.has(profile.role)) {
     await signOut(auth);
-    throw clientError("Your saved Veyro account role is invalid. Contact the project team.");
+    throw clientError("Your saved Veryo account role is invalid. Contact the project team.");
   }
   if (profile.verificationRequired === true && !user.emailVerified) {
     const verify = new URL("verify-email.html", location.href);
@@ -284,10 +284,10 @@ if (page === "dashboard") {
     try {
       const profile = await readAccountDocument(user);
       if (!profile) {
-        displayMessage("This account is missing its Veyro profile. Please contact the project team.");
+        displayMessage("This account is missing its Veryo profile. Please contact the project team.");
         return;
       }
-      document.getElementById("account-name").textContent = profile.displayName || user.displayName || "Veyro member";
+      document.getElementById("account-name").textContent = profile.displayName || user.displayName || "Veryo member";
       document.getElementById("account-email").textContent = user.email || profile.email || "";
       document.getElementById("account-role").textContent = profile.role === "client" ? "Client account" : "Freelancer account";
       document.getElementById("account-avatar").textContent = (profile.displayName || "V").trim().split(/\s+/).slice(0, 2).map(s => s[0].toUpperCase()).join("");

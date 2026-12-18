@@ -1,10 +1,10 @@
 {
   "private": true,
-  "name": "veyro",
-  "version": "5.5.0",
+  "name": "veryo",
+  "version": "5.6.0",
   "type": "module",
   "scripts": {
-    "test:rules": "firebase emulators:exec --only firestore --project veyro-phase43-tests \"node --test firestore-rules.test.mjs\"",
+    "test:rules": "firebase emulators:exec --only firestore --project veryo-phase43-tests \"node --test firestore-rules.test.mjs\"",
     "test:structure": "python structure-check.py",
     "build": "node build.mjs"
   },

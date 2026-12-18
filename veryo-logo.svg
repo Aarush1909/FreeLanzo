@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Veryo</title>
+  <rect width="128" height="128" rx="22" fill="#111211"/>
+  <path fill="#f8f8f5" d="M16 28h24l22.5 48L51.4 100Z"/>
+  <path fill="#f75e56" d="M53.5 101 88 28h24l-36.3 73Z"/>
+</svg>

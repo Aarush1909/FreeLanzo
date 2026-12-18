@@ -1,5 +1,5 @@
-/* VEYRO / NOTHING-INSPIRED EDITION
-   Original Veyro composition: industrial monochrome, pixel details, technical grids.
+/* VERYO / NOTHING-INSPIRED EDITION
+   Original Veryo composition: industrial monochrome, pixel details, technical grids.
    No assets, code or brand marks from Nothing have been used. */
 :root {
   --black: #111211;
@@ -239,7 +239,7 @@ h2 em { font-style: normal; }
 @media(max-width: 380px) { .hero h1 { font-size: 54px; }.category-grid { grid-template-columns: 1fr; }.category-card { min-height: 155px; }.category-icon { margin-bottom: 13px; }.category-card p { max-width: 240px; }.hero-bottom { font-size: 7px; } }
 @media(prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 
-/* Supplied minimal V logo, now used consistently throughout Veyro. */
+/* Supplied minimal V logo, now used consistently throughout Veryo. */
 .cover-symbol { top: 25px; left: 25px; }
 .cover-symbol img { width: min(185px,100%); height: auto; }
 .makers-core img { display: block; width: 112px; max-width: 88%; height: auto; }
@@ -274,3 +274,5 @@ h2 em { font-style: normal; }
 .category-auth-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .category-auth-actions button { cursor: pointer; }
 .category-auth-notice strong:focus { outline: none; }
+
+.hero .eyebrow{font:700 clamp(14px,1.32vw,20px)/1.35 Arial,sans-serif;letter-spacing:-.02em;text-transform:none}

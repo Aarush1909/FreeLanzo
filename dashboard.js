@@ -1,6 +1,6 @@
 import {categories, matchesCategory, splitSkills, installSkills} from "./skills.js";
 import {linksOf, linkFields, showLinks, resetLinks, readLinks} from "./project-links.js";
-/* Veyro Phase 3 workspace. Real Firebase data, no demo accounts/messages. */
+/* Veryo Phase 3 workspace. Real Firebase data, no demo accounts/messages. */
 import {
   onAuthStateChanged, signOut, deleteUser, reauthenticateWithPopup,
   reauthenticateWithCredential, GoogleAuthProvider, EmailAuthProvider,
@@ -138,7 +138,7 @@ function displayRecoveryPanel() {
 }
 
 function readableError(error) {
-  console.error("Veyro dashboard operation failed:", error);
+  console.error("Veryo dashboard operation failed:", error);
   if (error?.code === "permission-denied") return "Permission denied. Publish the updated Phase 3.3 Firestore rules in Firebase Console, then try again.";
   if (error?.code === "unavailable" || error?.code === "auth/network-request-failed") return "Firebase is temporarily unavailable. Check your connection and try again.";
   if (error?.code === "failed-precondition") return "A Firestore index may be missing. Check the Firebase console error for an index link.";
@@ -169,7 +169,7 @@ function getCurrentView() {
   return VALID_VIEWS.has(name) ? name : "home";
 }
 function drawName() {
-  const name = state.profile.displayName || state.user.displayName || "Veyro member";
+  const name = state.profile.displayName || state.user.displayName || "Veryo member";
   const url = state.profile.avatarURL || "";
   setText("header-name", name);
   setText("sidebar-name", name);
@@ -575,7 +575,7 @@ async function onRemovePhoto() {
   try {
     await updateAvatarURL("");
     clearPhotoSelection();
-    $("#photo-status").textContent = "Photo removed from your Veyro profile.";
+    $("#photo-status").textContent = "Photo removed from your Veryo profile.";
     notify("Profile photo removed.", true);
   } catch (error) {
     $("#photo-status").textContent = readableError(error);
@@ -708,7 +708,7 @@ async function permanentlyDeleteAccount(recovery = false) {
     confirmation.focus();
     return;
   }
-  if (!confirm("Permanently delete your Veyro account and associated Firestore data? This cannot be undone.")) return;
+  if (!confirm("Permanently delete your Veryo account and associated Firestore data? This cannot be undone.")) return;
   const activity = beginActivity(button, localized("Verifying your identity for account deletion…", "खाता हटाने के लिए पहचान सत्यापित की जा रही है…", "खाते हटवण्यासाठी ओळख तपासली जात आहे…"), "Deleting…");
   const progress = (en, hi = en, mr = en) => {
     status.textContent = localized(en, hi, mr);
@@ -774,7 +774,7 @@ async function permanentlyDeleteAccount(recovery = false) {
       state.deletingAccount = true;
       await deleteUser(state.user);
       clearDeletionMarker(uid);
-      progress("Your Veyro account has been deleted. Redirecting…");
+      progress("Your Veryo account has been deleted. Redirecting…");
       location.replace("index.html");
       return;
     }
@@ -793,14 +793,14 @@ async function permanentlyDeleteAccount(recovery = false) {
       await deleteCollectionInPages(savedCollection(), count =>
         progress(`Step 2/5 — Removed ${count} saved freelancer bookmark(s)…`));
     }
-    progress("Step 4/5 — Removing your Veyro profile record…");
+    progress("Step 4/5 — Removing your Veryo profile record…");
     await deleteDoc(userDocument());
     phase = "auth";
     progress("Step 5/5 — Removing your Firebase sign-in identity…");
     state.deletingAccount = true;
     await deleteUser(state.user);
     clearDeletionMarker(uid);
-    progress("Your Veyro account has been deleted. Redirecting…");
+    progress("Your Veryo account has been deleted. Redirecting…");
     location.replace("index.html");
   } catch (error) {
     state.deletingAccount = false;
@@ -842,7 +842,7 @@ async function openView(view, push = false) {
     link.classList.toggle("is-current", current);
     if (current) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
   });
-  document.title = `${({ home: "Dashboard Home", profile: "My Profile", portfolios: "My Portfolios", explore: "Explore Freelancers", saved: "Saved Freelancers", messages: "Messages", settings: "Settings" })[name]} — Veyro`;
+  document.title = `${({ home: "Dashboard Home", profile: "My Profile", portfolios: "My Portfolios", explore: "Explore Freelancers", saved: "Saved Freelancers", messages: "Messages", settings: "Settings" })[name]} — Veryo`;
   $("#main-nav")?.classList.remove("is-open");
   $("#menu-toggle")?.setAttribute("aria-expanded", "false");
   if (name === "portfolios" && !state.portfoliosLoaded) {
@@ -941,7 +941,7 @@ onAuthStateChanged(auth, async user => {
         state.profile = { provider: accountUsesGoogle(user) ? "google.com" : "password" };
         displayRecoveryPanel();
       } else {
-        $("#page-status").textContent = "No valid Veyro profile was found. Contact the project team.";
+        $("#page-status").textContent = "No valid Veryo profile was found. Contact the project team.";
       }
       return;
     }
@@ -970,7 +970,7 @@ onAuthStateChanged(auth, async user => {
     }
     $("#page-status").hidden = true;
     $("#workspace").hidden = false;
-    const initialization = beginActivity(null, localized("Loading your Veyro workspace…", "आपका Veyro डैशबोर्ड लोड हो रहा है…", "तुमचा Veyro डॅशबोर्ड लोड होत आहे…"));
+    const initialization = beginActivity(null, localized("Loading your Veryo workspace…", "आपका Veryo डैशबोर्ड लोड हो रहा है…", "तुमचा Veryo डॅशबोर्ड लोड होत आहे…"));
     try {
     if (ROLE === "freelancer") {
       try { await Promise.all([loadVisibility(), loadPortfolios()]); }

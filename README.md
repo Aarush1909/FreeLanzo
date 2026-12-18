@@ -1,4 +1,4 @@
-# Veyro 5.5
+# Veryo 5.6
 
 ## Publishing on Vercel
 
@@ -10,11 +10,11 @@
 
 ## Search Console and sharing
 
-Use the URL-prefix property https://veryo.vercel.app/ with the spelling shown here. The domain and brand are spelled differently. If the address changes, update every occurrence of the old address in the HTML, sitemap.xml and robots.txt.
+Use the URL-prefix property https://veryo.vercel.app/ with the spelling shown here. If the address changes, update every occurrence of the old address in the HTML, sitemap.xml and robots.txt.
 
 In Search Console, copy the HTML verification tag. In your Vercel project settings, add the Production environment variable GOOGLE_SITE_VERIFICATION with the full HTML tag or just its content value. Do this before pushing to GitHub or redeploy after saving the variable. The DNS TXT record is a separate method. The build includes the tag in the homepage HTML. Keep the variable in place after verification.
 
-Open the deployed homepage and check the page source for google-site-verification. Click Verify in Search Console. In Sitemaps submit sitemap.xml, then inspect the homepage URL and request indexing. Check https://veryo.vercel.app/robots.txt and https://veryo.vercel.app/veyro-share.jpg after deployment. Search engines decide when and whether to index the site.
+Open the deployed homepage and check the page source for google-site-verification. Click Verify in Search Console. In Sitemaps submit sitemap.xml, then inspect the homepage URL and request indexing. Check https://veryo.vercel.app/robots.txt and https://veryo.vercel.app/veryo-share.jpg after deployment. Search engines decide when and whether to index the site.
 
 ## Data and limits
 

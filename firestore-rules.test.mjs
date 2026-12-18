@@ -65,7 +65,7 @@ function textBatch(db, id, senderUid = UID.client, text = 'Hello from tests') {
 
 test('Phase 4.3 Firestore rule permissions', async () => {
   const env = await initializeTestEnvironment({
-    projectId: 'veyro-phase43-tests',
+    projectId: 'veryo-phase43-tests',
     firestore: { host: '127.0.0.1', port: 8080, rules: originalRules }
   });
   try {
@@ -77,7 +77,7 @@ test('Phase 4.3 Firestore rule permissions', async () => {
 
     const privateRef = doc(F, 'users', UID.freelancer, 'portfolios', 'demo');
     const publicRef = doc(F, 'publicFreelancers', UID.freelancer, 'projects', 'demo');
-    const project = { title:'Veyro', category:'Web Development', description:'Portfolio',
+    const project = { title:'Veryo', category:'Web Development', description:'Portfolio',
       projectUrl:'https://example.com/', createdAt:new Date(), updatedAt:new Date() };
     await assertSucceeds(setDoc(privateRef, project));
     const projectUrls = Array.from({length: 120}, (_, i) => 'https://example.com/' + i);

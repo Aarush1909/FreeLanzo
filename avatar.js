@@ -95,7 +95,7 @@ export async function uploadAvatar(blob) {
   if (!blob || blob.size < AVATAR_MIN_BYTES || blob.size > AVATAR_MAX_BYTES)
     throw new Error("Upload photo must be between 10 KB and 200 KB.");
   const formData = new FormData();
-  formData.append("file", blob, blob.type === "image/webp" ? "veyro-avatar.webp" : "veyro-avatar.jpg");
+  formData.append("file", blob, blob.type === "image/webp" ? "veryo-avatar.webp" : "veryo-avatar.jpg");
   formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
   const response = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUDINARY_CLOUD_NAME)}/image/upload`, {
     method: "POST", body: formData

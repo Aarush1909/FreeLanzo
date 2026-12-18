@@ -1,7 +1,7 @@
 import {groups} from "./skills.js";
 "use strict";
 
-// Veyro: landing-page navigation and category search.
+// Veryo: landing-page navigation and category search.
 // Authentication now lives in login.html / signup.html.
 
 const menuToggle = document.getElementById("menu-toggle");
@@ -132,7 +132,7 @@ function navigateToCategory(category) {
 
 // The Firebase module only reports whether an authenticated session exists.
 // It does NOT control the guest fallback or own the category click listeners.
-window.addEventListener("veyro:category-auth-state", event => {
+window.addEventListener("veryo:category-auth-state", event => {
   categoryAuthState.ready = true;
   categoryAuthState.signedIn = event.detail?.signedIn === true;
   if (categoryAuthState.signedIn && categoryAuthState.pending) {

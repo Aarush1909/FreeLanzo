@@ -5,12 +5,12 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.3.0/fi
 import { auth } from "./firebase.js";
 
 onAuthStateChanged(auth, user => {
-  window.dispatchEvent(new CustomEvent("veyro:category-auth-state", {
+  window.dispatchEvent(new CustomEvent("veryo:category-auth-state", {
     detail: { signedIn: !!user }
   }));
 }, error => {
-  console.warn("Veyro could not confirm the category session.", error);
-  window.dispatchEvent(new CustomEvent("veyro:category-auth-state", {
+  console.warn("Veryo could not confirm the category session.", error);
+  window.dispatchEvent(new CustomEvent("veryo:category-auth-state", {
     detail: { signedIn: false }
   }));
 });

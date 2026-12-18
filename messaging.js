@@ -1,4 +1,4 @@
-/* Veyro Phase 4.1: private realtime text messages, unread counts and work offers.
+/* Veryo Phase 4.1: private realtime text messages, unread counts and work offers.
  * Chat and signed work offers live in Cloud Firestore; no chat media uploads.
  * The optional small client signature image is stored in its private offer record.
  */
@@ -12,7 +12,7 @@ const SIGNATURE_MAX = 30000; // 30 decimal KB
 const SIGNATURE_MIMES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const $ = selector => document.querySelector(selector);
-const ui = text => window.VeyroPreferences?.t?.(text) || text;
+const ui = text => window.VeryoPreferences?.t?.(text) || text;
 const el = (tag, className = "", text = "") => {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -193,7 +193,7 @@ function renderInbox() {
     btn.classList.toggle("has-unread", unread > 0);
     const name = me.role === "client" ? convo.freelancerName : convo.clientName;
     const nameRow = el("span", "chat-inbox-name-row");
-    nameRow.append(el("strong", "", name || "Veyro member"));
+    nameRow.append(el("strong", "", name || "Veryo member"));
     if (unread) {
       const count = el("b", "chat-unread-badge", unread > 99 ? "99+" : String(unread));
       count.setAttribute("aria-label", ui(`${unread} unread messages`));
@@ -209,9 +209,9 @@ function renderInbox() {
 
 function printOffer(offer) {
   if (!offer) return;
-  const old = document.getElementById("veyro-print-sheet"); old?.remove();
-  const sheet = el("section", "print-contract-sheet"); sheet.id = "veyro-print-sheet";
-  sheet.append(el("h1", "", "Veyro — Recorded Work Offer"));
+  const old = document.getElementById("veryo-print-sheet"); old?.remove();
+  const sheet = el("section", "print-contract-sheet"); sheet.id = "veryo-print-sheet";
+  sheet.append(el("h1", "", "Veryo — Recorded Work Offer"));
   sheet.append(el("p", "", "This printout records user-submitted terms and status; it is not a verified electronic signature or proof of payment."));
   for (const [label, value] of [
     ["Client / company", offer.companyName], ["Payment amount", formatMoney(offer.amount, offer.currency)],
@@ -236,7 +236,7 @@ function printOffer(offer) {
 
 function contractCard(offer) {
   const card = el("article", "chat-contract");
-  card.append(el("span", "chat-contract-eyebrow", ui("WORK OFFER / RECORDED IN VEYRO")));
+  card.append(el("span", "chat-contract-eyebrow", ui("WORK OFFER / RECORDED IN VERYO")));
   if (!offer) {
     card.append(el("p", "", "Loading work offer…"));
     return card;
@@ -636,7 +636,7 @@ export function initializeMessaging({ uid, role, displayName }) {
     }
   });
   showConversationHeader();
-  window.addEventListener("veyro:language-change", () => {
+  window.addEventListener("veryo:language-change", () => {
     renderInbox();
     renderMessages();
   });

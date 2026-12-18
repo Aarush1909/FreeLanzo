@@ -27,7 +27,7 @@ function showProject(project) {
 }
 function showProfile(profile, projects) {
   const name = profile.displayName || "Freelancer";
-  document.title = `${name} — Veyro`;
+  document.title = `${name} — Veryo`;
   text("#public-name", name);
   text("#public-headline", profile.headline || "Independent creative professional");
   text("#public-category", profile.category || "Freelancer");
