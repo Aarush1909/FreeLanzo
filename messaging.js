@@ -1,4 +1,4 @@
-/* FreeLanzo Phase 4.1: private realtime text messages, unread counts and work offers.
+/* Veyro Phase 4.1: private realtime text messages, unread counts and work offers.
  * Chat and signed work offers live in Cloud Firestore; no chat media uploads.
  * The optional small client signature image is stored in its private offer record.
  */
@@ -12,7 +12,7 @@ const SIGNATURE_MAX = 30000; // 30 decimal KB
 const SIGNATURE_MIMES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const $ = selector => document.querySelector(selector);
-const ui = text => window.FreeLanzoPreferences?.t?.(text) || text;
+const ui = text => window.VeyroPreferences?.t?.(text) || text;
 const el = (tag, className = "", text = "") => {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -37,7 +37,6 @@ let inboxUnsub = null;
 let messagesUnsub = null;
 let contractsUnsub = null;
 let activeConversation = null;
-let mobileShowingInbox = false;
 let conversations = [];
 let messages = [];
 let contracts = new Map();
@@ -159,9 +158,6 @@ function chatBusy(value, label = "Sending…") {
 function showConversationHeader() {
   const title = $("#chat-person-name");
   if (!title) return;
-  const actions = $("#chat-actions-menu");
-  if (actions) { actions.open = false; actions.hidden = !activeConversation; }
-  $(".chat-shell")?.classList.toggle("is-room-open", Boolean(activeConversation) && !mobileShowingInbox);
   if (!activeConversation) {
     title.textContent = "Choose a conversation";
     $("#chat-person-detail").textContent = "Select a chat, or start one from Explore Freelancers.";
@@ -197,7 +193,7 @@ function renderInbox() {
     btn.classList.toggle("has-unread", unread > 0);
     const name = me.role === "client" ? convo.freelancerName : convo.clientName;
     const nameRow = el("span", "chat-inbox-name-row");
-    nameRow.append(el("strong", "", name || "FreeLanzo member"));
+    nameRow.append(el("strong", "", name || "Veyro member"));
     if (unread) {
       const count = el("b", "chat-unread-badge", unread > 99 ? "99+" : String(unread));
       count.setAttribute("aria-label", ui(`${unread} unread messages`));
@@ -213,9 +209,9 @@ function renderInbox() {
 
 function printOffer(offer) {
   if (!offer) return;
-  const old = document.getElementById("freelanzo-print-sheet"); old?.remove();
-  const sheet = el("section", "print-contract-sheet"); sheet.id = "freelanzo-print-sheet";
-  sheet.append(el("h1", "", "FreeLanzo — Recorded Work Offer"));
+  const old = document.getElementById("veyro-print-sheet"); old?.remove();
+  const sheet = el("section", "print-contract-sheet"); sheet.id = "veyro-print-sheet";
+  sheet.append(el("h1", "", "Veyro — Recorded Work Offer"));
   sheet.append(el("p", "", "This printout records user-submitted terms and status; it is not a verified electronic signature or proof of payment."));
   for (const [label, value] of [
     ["Client / company", offer.companyName], ["Payment amount", formatMoney(offer.amount, offer.currency)],
@@ -240,7 +236,7 @@ function printOffer(offer) {
 
 function contractCard(offer) {
   const card = el("article", "chat-contract");
-  card.append(el("span", "chat-contract-eyebrow", ui("WORK OFFER / RECORDED IN FREELANZO")));
+  card.append(el("span", "chat-contract-eyebrow", ui("WORK OFFER / RECORDED IN VEYRO")));
   if (!offer) {
     card.append(el("p", "", "Loading work offer…"));
     return card;
@@ -385,15 +381,9 @@ function detachConversation() {
   const older = $("#chat-load-older"); if (older) older.hidden = true;
 }
 function selectConversation(convo) {
-  if (!convo) return;
-  if (convo.id === activeConversation?.id && messagesUnsub) {
-    mobileShowingInbox = false;
-    showConversationHeader();
-    return;
-  }
+  if (!convo || (convo.id === activeConversation?.id && messagesUnsub)) return;
   detachConversation();
   activeConversation = convo;
-  mobileShowingInbox = false;
   blockedByMe = false; pendingSend = null; 
   showConversationHeader();
   refreshMyBlock();
@@ -603,24 +593,6 @@ export function initializeMessaging({ uid, role, displayName }) {
   $("#chat-retry")?.addEventListener("click", () => onSend(null, true));
   $("#chat-load-older")?.addEventListener("click", loadOlderMessages);
   $("#chat-block")?.addEventListener("click", toggleBlock);
-  const conversationMenu = $("#chat-actions-menu");
-  conversationMenu?.addEventListener("click", event => {
-    if (event.target.closest("#chat-block, #chat-offer-button")) conversationMenu.open = false;
-  });
-  document.addEventListener("click", event => {
-    if (conversationMenu?.open && !conversationMenu.contains(event.target)) conversationMenu.open = false;
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && conversationMenu?.open) {
-      conversationMenu.open = false;
-      conversationMenu.querySelector("summary")?.focus();
-    }
-  });
-  $("#chat-back-to-inbox")?.addEventListener("click", () => {
-    mobileShowingInbox = true;
-    $(".chat-shell")?.classList.remove("is-room-open");
-    $("#chat-inbox-search")?.focus();
-  });
   const deadlineInput = $("#contract-deadline");
   if (deadlineInput) deadlineInput.min = todayLocal();
   $("#contract-payment-terms")?.addEventListener("change", () => {
@@ -664,7 +636,7 @@ export function initializeMessaging({ uid, role, displayName }) {
     }
   });
   showConversationHeader();
-  window.addEventListener("freelanzo:language-change", () => {
+  window.addEventListener("veyro:language-change", () => {
     renderInbox();
     renderMessages();
   });

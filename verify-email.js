@@ -13,7 +13,7 @@ async function checkVerified() {
   await reload(current);
   await getIdToken(current, true);
   const profile = await getDoc(doc(db, "users", current.uid));
-  if (!profile.exists()) throw new Error("The FreeLanzo account profile was not found.");
+  if (!profile.exists()) throw new Error("The Veyro account profile was not found.");
   if (current.emailVerified || profile.data().verificationRequired !== true) {
     const destination = new URL("dashboard.html", location.href);
     const category = new URLSearchParams(location.search).get("category");

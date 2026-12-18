@@ -1,4 +1,4 @@
-// FreeLanzo Phase 3.3 — lightweight, no-API multilingual UI and theme switcher.
+// Veyro Phase 3.3 — lightweight, no-API multilingual UI and theme switcher.
 // Translates known interface strings only; never automatically translates user data.
 const UI_TEXT = {
   "Block user": {"hi": "उपयोगकर्ता को ब्लॉक करें", "mr": "वापरकर्त्याला ब्लॉक करा"},
@@ -56,7 +56,7 @@ const UI_TEXT = {
   "e.g. 50% after first draft, 50% on delivery": {"hi": "जैसे पहले ड्राफ्ट पर 50%, डिलिवरी पर 50%", "mr": "उदा. पहिल्या मसुद्यानंतर 50%, सुपूर्द केल्यावर 50%"},
   "All read": {"hi": "सभी पढ़ लिए", "mr": "सर्व वाचले"},
   "Work offer": {hi:"काम का प्रस्ताव",mr:"कामाची ऑफर"},
-  "WORK OFFER / RECORDED IN FREELANZO": {hi:"काम का प्रस्ताव / फ्रीलैंज़ो में दर्ज",mr:"कामाची ऑफर / फ्रीलॅन्झोमध्ये नोंदवली"},
+  "WORK OFFER / RECORDED IN VEYRO": {hi:"काम का प्रस्ताव / Veyro में दर्ज",mr:"कामाची ऑफर / Veyro मध्ये नोंदवली"},
   "Client/company": {hi:"ग्राहक/कंपनी",mr:"क्लायंट/कंपनी"},
   "Payment": {hi:"भुगतान",mr:"देयक"},
   "Working days": {hi:"कार्य दिवस",mr:"कामाचे दिवस"},
@@ -94,9 +94,9 @@ const UI_TEXT = {
     "hi": "श्रेणियाँ",
     "mr": "श्रेणी"
   },
-  "Why FreeLanzo": {
-    "hi": "FreeLanzo क्यों",
-    "mr": "FreeLanzo का"
+  "Why Veyro": {
+    "hi": "Veyro क्यों",
+    "mr": "Veyro का"
   },
   "About us": {
     "hi": "हमारे बारे में",
@@ -158,9 +158,9 @@ const UI_TEXT = {
     "hi": "खाता बनाएँ →",
     "mr": "खाते तयार करा →"
   },
-  "New to FreeLanzo?": {
-    "hi": "FreeLanzo पर नए हैं?",
-    "mr": "FreeLanzo वर नवीन आहात?"
+  "New to Veyro?": {
+    "hi": "Veyro पर नए हैं?",
+    "mr": "Veyro वर नवीन आहात?"
   },
   "Account type": {
     "hi": "खाते का प्रकार",
@@ -438,9 +438,9 @@ const UI_TEXT = {
     "hi": "कोई सेव फ्रीलांसर नहीं",
     "mr": "जतन केलेले फ्रीलान्सर नाहीत"
   },
-  "Sign out of FreeLanzo": {
-    "hi": "FreeLanzo से साइन आउट करें",
-    "mr": "FreeLanzo मधून साइन आउट करा"
+  "Sign out of Veyro": {
+    "hi": "Veyro से साइन आउट करें",
+    "mr": "Veyro मधून साइन आउट करा"
   },
   "Get started": {
     "hi": "शुरू करें",
@@ -598,9 +598,9 @@ const UI_TEXT = {
     "hi": "प्रोजेक्ट खोलें ↗",
     "mr": "प्रकल्प उघडा ↗"
   },
-  "About FreeLanzo": {
-    "hi": "FreeLanzo के बारे में",
-    "mr": "FreeLanzo बद्दल"
+  "About Veyro": {
+    "hi": "Veyro के बारे में",
+    "mr": "Veyro बद्दल"
   },
   "Filter by skill (e.g. React)": {
     "hi": "कौशल फ़िल्टर करें (जैसे React)",
@@ -758,15 +758,15 @@ const UI_TEXT = {
     "hi": "पहले से खाता है?",
     "mr": "आधीपासून खाते आहे?"
   },
-  "Choose how you want to use FreeLanzo. This choice is saved to your account.": {
-    "hi": "FreeLanzo का उपयोग कैसे करेंगे, चुनें। यह विकल्प आपके खाते में सेव होगा।",
-    "mr": "FreeLanzo कसा वापरायचा ते निवडा. ही निवड तुमच्या खात्यात जतन होईल."
+  "Choose how you want to use Veyro. This choice is saved to your account.": {
+    "hi": "Veyro का उपयोग कैसे करेंगे, चुनें। यह विकल्प आपके खाते में सेव होगा।",
+    "mr": "Veyro कसा वापरायचा ते निवडा. ही निवड तुमच्या खात्यात जतन होईल."
   },
-  "Create a profile for the side of FreeLanzo that fits you.": {
-    "hi": "अपने लिए सही FreeLanzo प्रोफ़ाइल बनाएँ।",
-    "mr": "तुमच्यासाठी योग्य FreeLanzo प्रोफाइल तयार करा."
+  "Create a profile for the side of Veyro that fits you.": {
+    "hi": "अपने लिए सही Veyro प्रोफ़ाइल बनाएँ।",
+    "mr": "तुमच्यासाठी योग्य Veyro प्रोफाइल तयार करा."
   },
-  "Use at least 8 characters. Your password stays in Firebase Authentication, not the FreeLanzo database.": {
+  "Use at least 8 characters. Your password stays in Firebase Authentication, not the Veyro database.": {
     "hi": "कम से कम 8 अक्षर रखें। पासवर्ड Firebase Authentication में सुरक्षित रहता है।",
     "mr": "किमान ८ अक्षरे वापरा. पासवर्ड Firebase Authentication मध्ये सुरक्षित राहतो."
   },
@@ -914,9 +914,9 @@ const UI_TEXT = {
     "hi": "सेव किए गए फ्रीलांसर लोड हो रहे हैं…",
     "mr": "जतन केलेले फ्रीलान्सर लोड होत आहेत…"
   },
-  "Checking your FreeLanzo session…": {
-    "hi": "FreeLanzo सत्र जाँचा जा रहा है…",
-    "mr": "FreeLanzo सत्र तपासत आहोत…"
+  "Checking your Veyro session…": {
+    "hi": "Veyro सत्र जाँचा जा रहा है…",
+    "mr": "Veyro सत्र तपासत आहोत…"
   },
   "Your inbox will appear here.": {
     "hi": "आपका इनबॉक्स यहाँ आएगा।",
@@ -1002,9 +1002,9 @@ const UI_TEXT = {
     "hi": "यहाँ प्रोफ़ाइल बनाएँ, पोर्टफोलियो तैयार करें और नए लोगों को खोजें।",
     "mr": "येथे प्रोफाइल तयार करा, पोर्टफोलिओ बनवा आणि नवे लोक शोधा."
   },
-  "Find the right people to bring your next project to life. Your FreeLanzo space starts here.": {
-    "hi": "अगले प्रोजेक्ट के लिए सही लोगों को खोजें। आपका FreeLanzo यहीं शुरू होता है।",
-    "mr": "पुढील प्रकल्पासाठी योग्य लोक शोधा. तुमचे FreeLanzo येथे सुरू होते."
+  "Find the right people to bring your next project to life. Your Veyro space starts here.": {
+    "hi": "अगले प्रोजेक्ट के लिए सही लोगों को खोजें। आपका Veyro यहीं शुरू होता है।",
+    "mr": "पुढील प्रकल्पासाठी योग्य लोक शोधा. तुमचे Veyro येथे सुरू होते."
   },
   "A space for people who turn ideas into real things.": {
     "hi": "विचारों को वास्तविकता में बदलने वालों की जगह।",
@@ -1014,9 +1014,9 @@ const UI_TEXT = {
 
 // Additional complete homepage and key account-screen translations.
 Object.assign(UI_TEXT, {
-  "Why FreeLanzo": {
-    "hi": "FreeLanzo क्यों",
-    "mr": "FreeLanzo का निवडावे?"
+  "Why Veyro": {
+    "hi": "Veyro क्यों",
+    "mr": "Veyro का निवडावे?"
   },
   "INDEPENDENT WORK. INFINITE POSSIBILITY.": {
     "hi": "स्वतंत्र काम। अनंत संभावनाएँ।",
@@ -1142,9 +1142,9 @@ Object.assign(UI_TEXT, {
     "hi": "फ्रीलांसर देखने के लिए साइन अप या लॉग इन करें।",
     "mr": "फ्रीलान्सर पाहण्यासाठी नोंदणी करा किंवा लॉग इन करा."
   },
-  "You can explore categories here, but you need a FreeLanzo account to view freelancer profiles.": {
-    "hi": "आप यहाँ श्रेणियाँ देख सकते हैं, लेकिन फ्रीलांसर प्रोफ़ाइल देखने के लिए FreeLanzo खाता चाहिए।",
-    "mr": "तुम्ही श्रेणी पाहू शकता; फ्रीलान्सर प्रोफाइल पाहण्यासाठी FreeLanzo खाते आवश्यक आहे."
+  "You can explore categories here, but you need a Veyro account to view freelancer profiles.": {
+    "hi": "आप यहाँ श्रेणियाँ देख सकते हैं, लेकिन फ्रीलांसर प्रोफ़ाइल देखने के लिए Veyro खाता चाहिए।",
+    "mr": "तुम्ही श्रेणी पाहू शकता; फ्रीलान्सर प्रोफाइल पाहण्यासाठी Veyro खाते आवश्यक आहे."
   },
   "Log In": {
     "hi": "लॉग इन",
@@ -1198,13 +1198,13 @@ Object.assign(UI_TEXT, {
     "hi": "अपने कौशल की ज़रूरत वाले लोगों से जुड़ें और साथ मिलकर कुछ बनाएँ।",
     "mr": "तुमच्या कौशल्यांची गरज असणाऱ्यांशी जोडा आणि एकत्र काहीतरी घडवा."
   },
-  "These are FreeLanzo's planned platform features. Portfolios and messaging will be added in upcoming phases; user accounts are available now.": {
-    "hi": "ये FreeLanzo की नियोजित सुविधाएँ हैं। कुछ सुविधाएँ आने वाले चरणों में जुड़ेंगी।",
-    "mr": "ही FreeLanzo ची नियोजित वैशिष्ट्ये आहेत. काही सुविधा पुढील टप्प्यांत जोडल्या जातील."
+  "These are Veyro's planned platform features. Portfolios and messaging will be added in upcoming phases; user accounts are available now.": {
+    "hi": "ये Veyro की नियोजित सुविधाएँ हैं। कुछ सुविधाएँ आने वाले चरणों में जुड़ेंगी।",
+    "mr": "ही Veyro ची नियोजित वैशिष्ट्ये आहेत. काही सुविधा पुढील टप्प्यांत जोडल्या जातील."
   },
-  "WHY / FREELANZO": {
-    "hi": "क्यों / FREELANZO",
-    "mr": "का / FREELANZO"
+  "WHY / VEYRO": {
+    "hi": "क्यों / VEYRO",
+    "mr": "का / VEYRO"
   },
   "MORE SIGNAL.": {
     "hi": "ज़्यादा सार।",
@@ -1214,9 +1214,9 @@ Object.assign(UI_TEXT, {
     "hi": "कम शोर।",
     "mr": "कमी गोंधळ."
   },
-  "FreeLanzo is designed around what matters most: your skills, your projects, and meaningful connections.": {
-    "hi": "FreeLanzo में सबसे ज़रूरी हैं आपके कौशल, आपके प्रोजेक्ट और सार्थक संबंध।",
-    "mr": "FreeLanzo मध्ये तुमची कौशल्ये, प्रकल्प आणि अर्थपूर्ण नाती यांनाच महत्त्व आहे."
+  "Veyro is designed around what matters most: your skills, your projects, and meaningful connections.": {
+    "hi": "Veyro में सबसे ज़रूरी हैं आपके कौशल, आपके प्रोजेक्ट और सार्थक संबंध।",
+    "mr": "Veyro मध्ये तुमची कौशल्ये, प्रकल्प आणि अर्थपूर्ण नाती यांनाच महत्त्व आहे."
   },
   "Work first, always": {
     "hi": "काम सबसे पहले",
@@ -1286,9 +1286,9 @@ Object.assign(UI_TEXT, {
     "hi": "नया तरीका।",
     "mr": "नवी पद्धत."
   },
-  "FreeLanzo is a student-built freelance portfolio platform with a simple idea: make it easier for people with talent to meet people with ideas.": {
-    "hi": "FreeLanzo छात्रों द्वारा बनाया गया फ्रीलांस पोर्टफोलियो प्लेटफ़ॉर्म है, जो प्रतिभाशाली लोगों को नए विचारों वाले लोगों से जोड़ता है।",
-    "mr": "FreeLanzo हे विद्यार्थ्यांनी बनवलेले फ्रीलान्स पोर्टफोलिओ व्यासपीठ आहे, जे कौशल्य असणाऱ्यांना कल्पना असणाऱ्यांशी जोडते."
+  "Veyro is a student-built freelance portfolio platform with a simple idea: make it easier for people with talent to meet people with ideas.": {
+    "hi": "Veyro छात्रों द्वारा बनाया गया फ्रीलांस पोर्टफोलियो प्लेटफ़ॉर्म है, जो प्रतिभाशाली लोगों को नए विचारों वाले लोगों से जोड़ता है।",
+    "mr": "Veyro हे विद्यार्थ्यांनी बनवलेले फ्रीलान्स पोर्टफोलिओ व्यासपीठ आहे, जे कौशल्य असणाऱ्यांना कल्पना असणाऱ्यांशी जोडते."
   },
   "We're creating a welcoming space where work speaks for itself, different disciplines meet, and collaborations can begin. The journey starts with a place to showcase your work.": {
     "hi": "हम एक ऐसी जगह बना रहे हैं जहाँ काम अपनी पहचान बताए, अलग-अलग क्षेत्रों के लोग मिलें और सहयोग शुरू हो। शुरुआत अपना काम दिखाने से होती है।",
@@ -1318,9 +1318,9 @@ Object.assign(UI_TEXT, {
     "hi": "कौशल देखें",
     "mr": "कौशल्ये पाहा"
   },
-  "FreeLanzo. Made for makers.": {
-    "hi": "FreeLanzo. बनाने वालों के लिए।",
-    "mr": "FreeLanzo. निर्मात्यांसाठी."
+  "Veyro. Made for makers.": {
+    "hi": "Veyro. बनाने वालों के लिए।",
+    "mr": "Veyro. निर्मात्यांसाठी."
   },
   "Made with intention": {
     "hi": "सोच-समझकर बनाया",
@@ -1354,9 +1354,9 @@ Object.assign(UI_TEXT, {
     "hi": "लॉग इन पर वापस →",
     "mr": "लॉग इनकडे परत →"
   },
-  "FREELANZO / MADE FOR MAKERS": {
-    "hi": "FREELANZO / रचनाकारों के लिए",
-    "mr": "FREELANZO / निर्मात्यांसाठी"
+  "VEYRO / MADE FOR MAKERS": {
+    "hi": "VEYRO / रचनाकारों के लिए",
+    "mr": "VEYRO / निर्मात्यांसाठी"
   },
   "MY SPACE": {
     "hi": "मेरी जगह",
@@ -1390,9 +1390,9 @@ Object.assign(UI_TEXT, {
     "hi": "मेरा डैशबोर्ड",
     "mr": "माझा डॅशबोर्ड"
   },
-  "FREELANZO / WORKSPACE": {
-    "hi": "FREELANZO / कार्यक्षेत्र",
-    "mr": "FREELANZO / कार्यक्षेत्र"
+  "VEYRO / WORKSPACE": {
+    "hi": "VEYRO / कार्यक्षेत्र",
+    "mr": "VEYRO / कार्यक्षेत्र"
   },
   "Your account": {
     "hi": "आपका खाता",
@@ -1518,9 +1518,9 @@ Object.assign(UI_TEXT, {
     "hi": "सार्वजनिक प्रोफ़ाइल लोड हो रही है…",
     "mr": "सार्वजनिक प्रोफाइल लोड होत आहे…"
   },
-  "FREELANZO / PUBLIC PORTFOLIO": {
-    "hi": "FREELANZO / सार्वजनिक पोर्टफोलियो",
-    "mr": "FREELANZO / सार्वजनिक पोर्टफोलिओ"
+  "VEYRO / PUBLIC PORTFOLIO": {
+    "hi": "VEYRO / सार्वजनिक पोर्टफोलियो",
+    "mr": "VEYRO / सार्वजनिक पोर्टफोलिओ"
   },
   "About this freelancer": {
     "hi": "इस फ्रीलांसर के बारे में",
@@ -1546,9 +1546,9 @@ Object.assign(UI_TEXT, {
     "hi": "इस पेज पर केवल प्रकाशित काम दिखता है। ईमेल और फोन जैसी निजी जानकारी नहीं दिखाई जाती। संपादन केवल फ्रीलांसर के अपने डैशबोर्ड में संभव है।",
     "mr": "या पानावर फक्त प्रकाशित काम दिसते. ईमेल व फोनसारखी खासगी माहिती येथे दिसत नाही. बदल फक्त फ्रीलान्सर स्वतःच्या डॅशबोर्डवर करू शकतो."
   },
-  "YOUR ACCOUNT / FREE LANZO": {
-    "hi": "आपका खाता / FREE LANZO",
-    "mr": "तुमचे खाते / FREE LANZO"
+  "YOUR ACCOUNT / VEYRO": {
+    "hi": "आपका खाता / VEYRO",
+    "mr": "तुमचे खाते / VEYRO"
   },
   "Opening your workspace": {
     "hi": "आपका कार्यक्षेत्र खोला जा रहा है",
@@ -1591,9 +1591,9 @@ Object.assign(UI_TEXT, {
     "hi": "प्रकाशित करने पर आपकी फ़ोटो, नाम, परिचय, कौशल, श्रेणी, स्थान और पोर्टफोलियो लॉग इन किए सदस्यों को दिखाई देंगे। ईमेल और निजी जानकारी छिपी रहेगी। अपनी सार्वजनिक प्रोफ़ाइल छिपाने के लिए इसे बंद करें।",
     "mr": "प्रकाशित केल्यावर फोटो, नाव, परिचय, कौशल्ये, श्रेणी, ठिकाण आणि पोर्टफोलिओ लॉग इन केलेल्या सदस्यांना दिसेल. ईमेल आणि खासगी नोंदी लपवलेल्या राहतील. सार्वजनिक प्रोफाइल लपवण्यासाठी हे बंद करा."
   },
-  "Deletes your FreeLanzo profile, private portfolios, published data and saved freelancers. This cannot be undone. Previously uploaded Cloudinary images may remain on Cloudinary until an administrator removes them.": {
-    "hi": "आपकी FreeLanzo प्रोफ़ाइल, निजी पोर्टफोलियो, प्रकाशित डेटा और सेव किए गए फ्रीलांसर हट जाएँगे। इसे वापस नहीं किया जा सकता। पुराने Cloudinary चित्र प्रशासक के हटाने तक बने रह सकते हैं।",
-    "mr": "तुमचे FreeLanzo प्रोफाइल, खासगी पोर्टफोलिओ, प्रकाशित माहिती आणि जतन केलेले फ्रीलान्सर हटवले जातील. हे पूर्ववत करता येणार नाही. जुने Cloudinary फोटो प्रशासकाने काढेपर्यंत राहू शकतात."
+  "Deletes your Veyro profile, private portfolios, published data and saved freelancers. This cannot be undone. Previously uploaded Cloudinary images may remain on Cloudinary until an administrator removes them.": {
+    "hi": "आपकी Veyro प्रोफ़ाइल, निजी पोर्टफोलियो, प्रकाशित डेटा और सेव किए गए फ्रीलांसर हट जाएँगे। इसे वापस नहीं किया जा सकता। पुराने Cloudinary चित्र प्रशासक के हटाने तक बने रह सकते हैं।",
+    "mr": "तुमचे Veyro प्रोफाइल, खासगी पोर्टफोलिओ, प्रकाशित माहिती आणि जतन केलेले फ्रीलान्सर हटवले जातील. हे पूर्ववत करता येणार नाही. जुने Cloudinary फोटो प्रशासकाने काढेपर्यंत राहू शकतात."
   },
   "Phase 3.3 student-project draft · Updated 15 November 2026": {
     "hi": "चरण 3.3 छात्र-प्रोजेक्ट मसौदा · 15 नवंबर 2026 को अपडेट",
@@ -1611,9 +1611,9 @@ Object.assign(UI_TEXT, {
     "hi": "1. हम क्या जानकारी लेते हैं",
     "mr": "1. आम्ही कोणती माहिती गोळा करतो"
   },
-  "When you register, Firebase Authentication processes your email address, sign-in provider and authentication credentials. FreeLanzo stores your account ID, email, display name, account type, signup date, and terms acceptance metadata in Cloud Firestore.": {
-    "hi": "रजिस्ट्रेशन पर Firebase Authentication आपका ईमेल, लॉगिन प्रदाता और प्रमाणीकरण विवरण संभालता है। FreeLanzo आपका अकाउंट ID, ईमेल, प्रदर्शित नाम, अकाउंट प्रकार, पंजीकरण तिथि और शर्तें स्वीकारने का रिकॉर्ड Firestore में रखता है।",
-    "mr": "नोंदणीवेळी Firebase Authentication तुमचा ईमेल, लॉगिन प्रदाता व प्रमाणीकरण तपशील हाताळते. FreeLanzo तुमचा खाते ID, ईमेल, दिसणारे नाव, खात्याचा प्रकार, नोंदणी तारीख व अटी मान्यतेची नोंद Firestore मध्ये ठेवते."
+  "When you register, Firebase Authentication processes your email address, sign-in provider and authentication credentials. Veyro stores your account ID, email, display name, account type, signup date, and terms acceptance metadata in Cloud Firestore.": {
+    "hi": "रजिस्ट्रेशन पर Firebase Authentication आपका ईमेल, लॉगिन प्रदाता और प्रमाणीकरण विवरण संभालता है। Veyro आपका अकाउंट ID, ईमेल, प्रदर्शित नाम, अकाउंट प्रकार, पंजीकरण तिथि और शर्तें स्वीकारने का रिकॉर्ड Firestore में रखता है।",
+    "mr": "नोंदणीवेळी Firebase Authentication तुमचा ईमेल, लॉगिन प्रदाता व प्रमाणीकरण तपशील हाताळते. Veyro तुमचा खाते ID, ईमेल, दिसणारे नाव, खात्याचा प्रकार, नोंदणी तारीख व अटी मान्यतेची नोंद Firestore मध्ये ठेवते."
   },
   "2. How we use information": {
     "hi": "2. जानकारी का उपयोग",
@@ -1627,9 +1627,9 @@ Object.assign(UI_TEXT, {
     "hi": "3. प्रोफ़ाइल फ़ोटो",
     "mr": "3. प्रोफाइल फोटो"
   },
-  "Members can select and crop a profile photo. FreeLanzo checks that both the original and processed image are between 10–200 KB in the browser before uploading the processed image to Cloudinary. The image URL is stored in Firestore. Removing or replacing a photo does not automatically delete the Cloudinary asset; the project team must manage hosted images separately.": {
-    "hi": "सदस्य प्रोफ़ाइल फ़ोटो चुनकर क्रॉप कर सकते हैं। Cloudinary पर अपलोड से पहले FreeLanzo ब्राउज़र में मूल और तैयार फ़ोटो दोनों का आकार 10–200 KB जाँचता है। तस्वीर का URL Firestore में रखा जाता है। फ़ोटो हटाने या बदलने पर Cloudinary की पुरानी फ़ाइल अपने आप नहीं मिटती; टीम को उसे अलग से संभालना होगा।",
-    "mr": "सदस्य प्रोफाइल फोटो निवडून क्रॉप करू शकतात. Cloudinary वर अपलोड करण्यापूर्वी FreeLanzo ब्राउझरमध्ये मूळ व तयार फोटो दोन्ही 10–200 KB आहेत का हे तपासते. फोटोचा URL Firestore मध्ये साठवला जातो. फोटो काढल्यावर किंवा बदलल्यावर Cloudinary वरील जुनी फाइल आपोआप हटत नाही; टीमने ती वेगळी व्यवस्थापित करावी."
+  "Members can select and crop a profile photo. Veyro checks that both the original and processed image are between 10–200 KB in the browser before uploading the processed image to Cloudinary. The image URL is stored in Firestore. Removing or replacing a photo does not automatically delete the Cloudinary asset; the project team must manage hosted images separately.": {
+    "hi": "सदस्य प्रोफ़ाइल फ़ोटो चुनकर क्रॉप कर सकते हैं। Cloudinary पर अपलोड से पहले Veyro ब्राउज़र में मूल और तैयार फ़ोटो दोनों का आकार 10–200 KB जाँचता है। तस्वीर का URL Firestore में रखा जाता है। फ़ोटो हटाने या बदलने पर Cloudinary की पुरानी फ़ाइल अपने आप नहीं मिटती; टीम को उसे अलग से संभालना होगा।",
+    "mr": "सदस्य प्रोफाइल फोटो निवडून क्रॉप करू शकतात. Cloudinary वर अपलोड करण्यापूर्वी Veyro ब्राउझरमध्ये मूळ व तयार फोटो दोन्ही 10–200 KB आहेत का हे तपासते. फोटोचा URL Firestore मध्ये साठवला जातो. फोटो काढल्यावर किंवा बदलल्यावर Cloudinary वरील जुनी फाइल आपोआप हटत नाही; टीमने ती वेगळी व्यवस्थापित करावी."
   },
   "4. Public freelancer profiles": {
     "hi": "4. सार्वजनिक फ्रीलांसर प्रोफ़ाइल",
@@ -1643,9 +1643,9 @@ Object.assign(UI_TEXT, {
     "hi": "5. Google से लॉग इन",
     "mr": "5. Google ने लॉग इन"
   },
-  "Google sign-in uses Firebase Authentication and Google’s identity service. FreeLanzo does not ask for access to your Gmail inbox and does not receive your Google password.": {
-    "hi": "Google लॉगिन Firebase Authentication और Google की पहचान सेवा के ज़रिए होता है। FreeLanzo आपके Gmail इनबॉक्स का एक्सेस या Google पासवर्ड नहीं माँगता।",
-    "mr": "Google लॉगिन Firebase Authentication आणि Google च्या ओळख सेवेद्वारे होते. FreeLanzo तुमच्या Gmail इनबॉक्सचा प्रवेश किंवा Google पासवर्ड मागत नाही."
+  "Google sign-in uses Firebase Authentication and Google’s identity service. Veyro does not ask for access to your Gmail inbox and does not receive your Google password.": {
+    "hi": "Google लॉगिन Firebase Authentication और Google की पहचान सेवा के ज़रिए होता है। Veyro आपके Gmail इनबॉक्स का एक्सेस या Google पासवर्ड नहीं माँगता।",
+    "mr": "Google लॉगिन Firebase Authentication आणि Google च्या ओळख सेवेद्वारे होते. Veyro तुमच्या Gmail इनबॉक्सचा प्रवेश किंवा Google पासवर्ड मागत नाही."
   },
   "6. Data access and security": {
     "hi": "6. डेटा एक्सेस और सुरक्षा",
@@ -1663,13 +1663,13 @@ Object.assign(UI_TEXT, {
     "hi": "आप डैशबोर्ड Settings से खाता हटाने का अनुरोध कर सकते हैं। यह प्रक्रिया ब्राउज़र में चलती है, इसलिए रुकावट से Cloudinary तस्वीरें समेत कुछ डेटा बच सकता है। सार्वजनिक लॉन्च से पहले भरोसेमंद सर्वर-आधारित हटाने की प्रक्रिया, स्पष्ट डेटा अवधियों और सहायता संपर्क की ज़रूरत है।",
     "mr": "तुम्ही डॅशबोर्ड Settings मधून खाते हटवण्याची विनंती करू शकता. ही प्रक्रिया ब्राउझरमध्ये चालते, त्यामुळे अडथळा आल्यास Cloudinary फोटोंसह काही माहिती उरू शकते. सार्वजनिक लाँचपूर्वी विश्वासार्ह सर्व्हरद्वारे हटवणे, स्पष्ट जतन कालावधी व कार्यरत मदत संपर्क आवश्यक आहे."
   },
-  "1. About FreeLanzo": {
-    "hi": "1. FreeLanzo के बारे में",
-    "mr": "1. FreeLanzo बद्दल"
+  "1. About Veyro": {
+    "hi": "1. Veyro के बारे में",
+    "mr": "1. Veyro बद्दल"
   },
-  "FreeLanzo is a student-built freelance portfolio and discovery project. It currently supports accounts, profiles, portfolio projects and freelancer search. Real-time messaging is planned for a future phase.": {
-    "hi": "FreeLanzo छात्रों का बनाया फ्रीलांस पोर्टफोलियो और खोज प्रोजेक्ट है। अभी इसमें खाते, प्रोफ़ाइल, प्रोजेक्ट और फ्रीलांसर खोज उपलब्ध हैं। रियल-टाइम मैसेजिंग भविष्य के चरण में जोड़ी जाएगी।",
-    "mr": "FreeLanzo हा विद्यार्थ्यांनी बनवलेला फ्रीलान्स पोर्टफोलिओ व शोध प्रकल्प आहे. सध्या खाते, प्रोफाइल, प्रकल्प आणि फ्रीलान्सर शोध उपलब्ध आहे. रिअल-टाइम मेसेजिंग पुढील टप्प्यात जोडले जाईल."
+  "Veyro is a student-built freelance portfolio and discovery project. It currently supports accounts, profiles, portfolio projects and freelancer search. Real-time messaging is planned for a future phase.": {
+    "hi": "Veyro छात्रों का बनाया फ्रीलांस पोर्टफोलियो और खोज प्रोजेक्ट है। अभी इसमें खाते, प्रोफ़ाइल, प्रोजेक्ट और फ्रीलांसर खोज उपलब्ध हैं। रियल-टाइम मैसेजिंग भविष्य के चरण में जोड़ी जाएगी।",
+    "mr": "Veyro हा विद्यार्थ्यांनी बनवलेला फ्रीलान्स पोर्टफोलिओ व शोध प्रकल्प आहे. सध्या खाते, प्रोफाइल, प्रकल्प आणि फ्रीलान्सर शोध उपलब्ध आहे. रिअल-टाइम मेसेजिंग पुढील टप्प्यात जोडले जाईल."
   },
   "2. Accounts": {
     "hi": "2. खाते",
@@ -1699,9 +1699,9 @@ Object.assign(UI_TEXT, {
     "hi": "5. सेवा की सीमाएँ",
     "mr": "5. सेवेच्या मर्यादा"
   },
-  "FreeLanzo is a student project under development and may change, pause or contain bugs. Payments, bookings and real-time messaging are not yet available.": {
-    "hi": "FreeLanzo निर्माणाधीन छात्र प्रोजेक्ट है; इसमें बदलाव, रुकावट या बग हो सकते हैं। भुगतान, बुकिंग और रियल-टाइम मैसेजिंग अभी उपलब्ध नहीं हैं।",
-    "mr": "FreeLanzo हा विकासाधीन विद्यार्थी प्रकल्प आहे; बदल, खंड किंवा त्रुटी असू शकतात. पेमेंट, बुकिंग आणि रिअल-टाइम मेसेजिंग अद्याप उपलब्ध नाहीत."
+  "Veyro is a student project under development and may change, pause or contain bugs. Payments, bookings and real-time messaging are not yet available.": {
+    "hi": "Veyro निर्माणाधीन छात्र प्रोजेक्ट है; इसमें बदलाव, रुकावट या बग हो सकते हैं। भुगतान, बुकिंग और रियल-टाइम मैसेजिंग अभी उपलब्ध नहीं हैं।",
+    "mr": "Veyro हा विकासाधीन विद्यार्थी प्रकल्प आहे; बदल, खंड किंवा त्रुटी असू शकतात. पेमेंट, बुकिंग आणि रिअल-टाइम मेसेजिंग अद्याप उपलब्ध नाहीत."
   },
   "6. Contact and changes": {
     "hi": "6. संपर्क और बदलाव",
@@ -1840,7 +1840,7 @@ function createPreferences() {
     language = select.value;
     storePreference('language', language);
     translatePage();
-    window.dispatchEvent(new CustomEvent('freelanzo:language-change', { detail: { language } }));
+    window.dispatchEvent(new CustomEvent('veyro:language-change', { detail: { language } }));
   });
   const toggle = document.createElement('button');
   toggle.type = 'button';
@@ -1857,7 +1857,7 @@ function createPreferences() {
     storePreference('theme', theme);
     updateToggle();
   });
-  window.FreeLanzoPreferences = {
+  window.VeyroPreferences = {
     t: localizeEnglish,
     getLanguage: () => language,
     getTheme: () => theme

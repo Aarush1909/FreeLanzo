@@ -1,4 +1,4 @@
-/* FreeLanzo Phase 3 workspace. Real Firebase data, no demo accounts/messages. */
+/* Veyro Phase 3 workspace. Real Firebase data, no demo accounts/messages. */
 import {
   onAuthStateChanged, signOut, deleteUser, reauthenticateWithPopup,
   reauthenticateWithCredential, GoogleAuthProvider, EmailAuthProvider,
@@ -9,7 +9,6 @@ import {
   serverTimestamp, setDoc, updateDoc, where, writeBatch
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 import { auth, db } from "./firebase.js";
-import { safeExternalUrl } from "./safe-external-url.js";
 import { AVATAR_MIN_BYTES, AVATAR_MAX_BYTES, AVATAR_ORIGINAL_MAX_BYTES, isAvatarUrl, optimizeAvatar, renderAvatar, uploadAvatar } from "./avatar.js";
 import { selectAvatarCrop } from "./avatar-crop.js";
 import { initializeMessaging, activateMessaging, beginChatWithFreelancer } from "./messaging.js";
@@ -26,7 +25,7 @@ function hideContactDetails(value) {
 }
 function safePublicProjectUrl(url) {
   const value = String(url || "");
-  return hideContactDetails(value) === value ? (safeExternalUrl(value) || "") : "";
+  return hideContactDetails(value) === value ? value : "";
 }
 const categories = ["Web Development", "Graphic Design", "Mobile App Development", "Digital Marketing", "Video Editing", "Writing & Translation", "Data Science & Analytics", "AI & Machine Learning", "UI/UX Design", "Photography", "Cybersecurity", "3D Design & Animation", "Virtual Assistance", "Business & Consulting", "Education & Tutoring"];
 const $ = selector => document.querySelector(selector);
@@ -138,7 +137,7 @@ function displayRecoveryPanel() {
 }
 
 function readableError(error) {
-  console.error("FreeLanzo dashboard operation failed:", error);
+  console.error("Veyro dashboard operation failed:", error);
   if (error?.code === "permission-denied") return "Permission denied. Publish the updated Phase 3.3 Firestore rules in Firebase Console, then try again.";
   if (error?.code === "unavailable" || error?.code === "auth/network-request-failed") return "Firebase is temporarily unavailable. Check your connection and try again.";
   if (error?.code === "failed-precondition") return "A Firestore index may be missing. Check the Firebase console error for an index link.";
@@ -153,6 +152,12 @@ function notify(message, success = false) {
   noticeTimer = setTimeout(() => { bar.hidden = true; }, 6500);
 }
 function setText(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
+function safeExternalUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+  } catch { return null; }
+}
 function node(tag, className = "", content) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -169,7 +174,7 @@ function getCurrentView() {
   return VALID_VIEWS.has(name) ? name : "home";
 }
 function drawName() {
-  const name = state.profile.displayName || state.user.displayName || "FreeLanzo member";
+  const name = state.profile.displayName || state.user.displayName || "Veyro member";
   const url = state.profile.avatarURL || "";
   setText("header-name", name);
   setText("sidebar-name", name);
@@ -243,8 +248,8 @@ function renderPortfolios() {
     actions.append(edit, remove);
     const url = safeExternalUrl(item.projectUrl);
     if (url) {
-      const link = node("a", "", `Open external project (${new URL(url).hostname}) ↗`);
-      link.href = url; link.target = "_blank"; link.rel = "ugc noopener noreferrer";
+      const link = node("a", "", "Open project ↗");
+      link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
       actions.append(link);
     }
     card.append(actions);
@@ -272,7 +277,7 @@ async function savePortfolio(event) {
   const category = form.elements.category.value;
   const projectUrl = form.elements.projectUrl.value.trim();
   if (!title || !description || !categories.includes(category)) { notify("Enter a title, description, and valid category."); return; }
-  if (projectUrl && !safeExternalUrl(projectUrl)) { notify("Enter a valid HTTPS project link without embedded credentials."); return; }
+  if (projectUrl && !safeExternalUrl(projectUrl)) { notify("Project links must start with https:// or http://."); return; }
   if (!state.editId && state.portfolios.length >= 90) { notify("For this project, you can display up to 90 portfolio items."); return; }
   const payload = { title, description, category, projectUrl, updatedAt: serverTimestamp() };
   const button = $("#portfolio-save");
@@ -578,7 +583,7 @@ async function onRemovePhoto() {
   try {
     await updateAvatarURL("");
     clearPhotoSelection();
-    $("#photo-status").textContent = "Photo removed from your FreeLanzo profile.";
+    $("#photo-status").textContent = "Photo removed from your Veyro profile.";
     notify("Profile photo removed.", true);
   } catch (error) {
     $("#photo-status").textContent = readableError(error);
@@ -711,7 +716,7 @@ async function permanentlyDeleteAccount(recovery = false) {
     confirmation.focus();
     return;
   }
-  if (!confirm("Permanently delete your FreeLanzo account and associated Firestore data? This cannot be undone.")) return;
+  if (!confirm("Permanently delete your Veyro account and associated Firestore data? This cannot be undone.")) return;
   const activity = beginActivity(button, localized("Verifying your identity for account deletion…", "खाता हटाने के लिए पहचान सत्यापित की जा रही है…", "खाते हटवण्यासाठी ओळख तपासली जात आहे…"), "Deleting…");
   const progress = (en, hi = en, mr = en) => {
     status.textContent = localized(en, hi, mr);
@@ -777,7 +782,7 @@ async function permanentlyDeleteAccount(recovery = false) {
       state.deletingAccount = true;
       await deleteUser(state.user);
       clearDeletionMarker(uid);
-      progress("Your FreeLanzo account has been deleted. Redirecting…");
+      progress("Your Veyro account has been deleted. Redirecting…");
       location.replace("index.html");
       return;
     }
@@ -796,14 +801,14 @@ async function permanentlyDeleteAccount(recovery = false) {
       await deleteCollectionInPages(savedCollection(), count =>
         progress(`Step 2/5 — Removed ${count} saved freelancer bookmark(s)…`));
     }
-    progress("Step 4/5 — Removing your FreeLanzo profile record…");
+    progress("Step 4/5 — Removing your Veyro profile record…");
     await deleteDoc(userDocument());
     phase = "auth";
     progress("Step 5/5 — Removing your Firebase sign-in identity…");
     state.deletingAccount = true;
     await deleteUser(state.user);
     clearDeletionMarker(uid);
-    progress("Your FreeLanzo account has been deleted. Redirecting…");
+    progress("Your Veyro account has been deleted. Redirecting…");
     location.replace("index.html");
   } catch (error) {
     state.deletingAccount = false;
@@ -845,7 +850,7 @@ async function openView(view, push = false) {
     link.classList.toggle("is-current", current);
     if (current) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
   });
-  document.title = `${({ home: "Dashboard Home", profile: "My Profile", portfolios: "My Portfolios", explore: "Explore Freelancers", saved: "Saved Freelancers", messages: "Messages", settings: "Settings" })[name]} — FreeLanzo`;
+  document.title = `${({ home: "Dashboard Home", profile: "My Profile", portfolios: "My Portfolios", explore: "Explore Freelancers", saved: "Saved Freelancers", messages: "Messages", settings: "Settings" })[name]} — Veyro`;
   $("#main-nav")?.classList.remove("is-open");
   $("#menu-toggle")?.setAttribute("aria-expanded", "false");
   if (name === "portfolios" && !state.portfoliosLoaded) {
@@ -944,7 +949,7 @@ onAuthStateChanged(auth, async user => {
         state.profile = { provider: accountUsesGoogle(user) ? "google.com" : "password" };
         displayRecoveryPanel();
       } else {
-        $("#page-status").textContent = "No valid FreeLanzo profile was found. Contact the project team.";
+        $("#page-status").textContent = "No valid Veyro profile was found. Contact the project team.";
       }
       return;
     }
@@ -971,7 +976,7 @@ onAuthStateChanged(auth, async user => {
     }
     $("#page-status").hidden = true;
     $("#workspace").hidden = false;
-    const initialization = beginActivity(null, localized("Loading your FreeLanzo workspace…", "आपका FreeLanzo डैशबोर्ड लोड हो रहा है…", "तुमचा FreeLanzo डॅशबोर्ड लोड होत आहे…"));
+    const initialization = beginActivity(null, localized("Loading your Veyro workspace…", "आपका Veyro डैशबोर्ड लोड हो रहा है…", "तुमचा Veyro डॅशबोर्ड लोड होत आहे…"));
     try {
     if (ROLE === "freelancer") {
       try { await Promise.all([loadVisibility(), loadPortfolios()]); }

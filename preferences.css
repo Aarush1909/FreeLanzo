@@ -1,4 +1,4 @@
-/* FreeLanzo Phase 3.3 — shared language/theme and dashboard enhancements. */
+/* Veyro Phase 3.3 — shared language/theme and dashboard enhancements. */
 .ui-preference-controls{display:inline-flex;align-items:center;gap:7px;margin-inline-start:auto;flex:none}
 .ui-language-select,.ui-theme-toggle{border:1px solid var(--border,#d7d7d1);background:var(--white,#fff);color:var(--ink,#161716);font:700 11px/1.25 'Courier New',monospace;height:36px;border-radius:0}
 .ui-language-select{max-width:110px;padding:0 6px;cursor:pointer}

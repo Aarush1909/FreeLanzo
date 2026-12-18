@@ -1,4 +1,4 @@
-// FreeLanzo Phase 2 Firebase web app configuration.
+// Veyro Phase 2 Firebase web app configuration.
 // Project: freelanzo-82 (supplied by the team on November 14, 2026).
 // Firebase web config identifiers are public; protect user data with Authentication and Security Rules.
 export const firebaseConfig = {

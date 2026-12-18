@@ -1,4 +1,4 @@
-// Show the profile button in the original FreeLanzo header after sign-in.
+// Show the profile button in the original Veyro header after sign-in.
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 import { auth, db } from "./firebase.js";
@@ -28,6 +28,6 @@ onAuthStateChanged(auth, async user => {
     }
   } catch (error) {
     // Navigation remains usable if Firestore is temporarily unavailable.
-    console.warn("FreeLanzo could not load the header profile name.", error);
+    console.warn("Veyro could not load the header profile name.", error);
   }
 }, () => {});

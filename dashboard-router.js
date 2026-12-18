@@ -33,7 +33,7 @@ onAuthStateChanged(auth, async user => {
     }
     if (role === "freelancer" || role === "client") {
       location.replace(dashboardDestination(role));
-    } else status.textContent = "No valid account type found. Please contact the FreeLanzo team.";
+    } else status.textContent = "No valid account type found. Please contact the Veyro team.";
   } catch (error) {
     console.error("Dashboard routing failed", error);
     status.textContent = "Could not read your account. Check that the latest Firestore rules are published and try reloading.";

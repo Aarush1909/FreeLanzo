@@ -1,4 +1,4 @@
-// FreeLanzo Phase 3.1 — private accounts, private editable portfolios,
+// Veyro Phase 3.1 — private accounts, private editable portfolios,
 // opt-in read-only public freelancer pages, and public project snapshots.
 // Publish in Firebase Console -> freelanzo-82 -> Firestore -> Rules.
 // If you already added rules for later phases, merge them; don't overwrite.

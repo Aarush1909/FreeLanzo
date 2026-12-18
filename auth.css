@@ -1,4 +1,4 @@
-/* FreeLanzo Phase 2 — authentication screens, retaining the existing editorial visual language. */
+/* Veyro Phase 2 — authentication screens, retaining the existing editorial visual language. */
 .subpage { background: #f5f5f2; color: #161716; min-height: 100vh; }
 .auth-topbar { height: 82px; border-bottom: 1px solid #232421; background: #fff; }
 .auth-topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
@@ -56,7 +56,7 @@
 .switch-copy { font-size:13px; color:#64655f; margin:26px 0 0; text-align:center; }
 .form-message { padding:13px 14px; border-left:3px solid #c13728; color:#9e2517; background:#fff0ed; font-size:12px; line-height:1.6; overflow-wrap:anywhere; }
 .form-message.success { background:#eef5e9; color:#355931; border-color:#55864a; }
-/* Right-hand technical illustration, based on original FreeLanzo mark, no third-party branding. */
+/* Right-hand technical illustration, based on original Veyro mark, no third-party branding. */
 .auth-art { min-width:0; position:relative; background:#181917; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; color:white; padding:32px 38px 48px; isolation:isolate; }
 .auth-art-grid { position:absolute; inset:0; z-index:-1; opacity:.44; background-image:linear-gradient(#55574c 1px,transparent 1px),linear-gradient(90deg,#55574c 1px,transparent 1px); background-size:70px 70px; mask-image:linear-gradient(to bottom,black,transparent 94%); }
 .art-top-note { font:700 10px 'Courier New',monospace; letter-spacing:.12em; color:#a3a59d; }
@@ -100,22 +100,3 @@
 @media(max-width:850px) { .auth-layout { grid-template-columns:1fr; } .auth-panel { padding:62px 25px; } .auth-art { display:none; } .auth-panel-inner { width:min(100%,520px); } .auth-topbar { height:74px; } }
 @media(max-width:520px) { .auth-topbar-inner { width:calc(100% - 36px); } .back-link { font-size:10px; } .auth-panel { padding:47px 18px 60px; } .auth-panel h1,.account-shell h1,.legal-shell h1 { font-size:clamp(40px,11vw,56px); } .role-choice { gap:9px; } .role-card { flex-direction:column; align-items:flex-start; padding:13px 10px; } .role-card-icon { height:30px; width:30px; font-size:20px; } .role-card strong { font-size:12px; } .role-card small { font-size:10px; } .form-between { align-items:flex-start; } .form-between,.check-line { font-size:11px; } .auth-footer { padding:19px 18px; } .account-main { padding:65px 0; } .account-card { flex-direction:column; align-items:flex-start; } .account-actions .btn { width:100%; } .legal-main { padding:50px 0; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none !important; animation:none !important; } }
-
-/* Phase 4.3 mobile polish: keep login navigation separated from the logo. */
-.auth-topbar-inner { gap: 20px; min-width: 0; }
-.auth-topbar-inner .brand { min-width: 0; flex: 0 1 auto; }
-.auth-topbar-inner .back-link { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
-@media (max-width: 520px) {
- .auth-topbar-inner { gap: 12px; }
- .auth-topbar-inner .brand { gap: 6px; font-size: clamp(16px, 5vw, 21px); }
- .auth-topbar-inner .brand img { width: 32px; height: 32px; }
- .auth-topbar-inner .back-link { font-size: 10px; }
-}
-@media (max-width: 345px) {
- .auth-topbar-inner .brand { font-size: 15px; }
- .auth-topbar-inner .brand img { width: 28px; height: 28px; }
-}
-/* Keep Back to home visible on phones; overrides the older mobile hide rule. */
-@media (max-width: 620px) {
-  .auth-topbar .auth-topbar-inner .back-link { display:inline-flex; }
-}

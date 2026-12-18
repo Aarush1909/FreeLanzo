@@ -1,4 +1,4 @@
-/* Phase 3 — original FreeLanzo workspace, using the shared Phase 1 header and FL logo. */
+/* Phase 3 — original Veyro workspace, using the shared Phase 1 header and V logo. */
 .workspace-body{background:var(--paper);min-height:100vh}
 .workspace-body button,.workspace-body input,.workspace-body textarea,.workspace-body select{font:inherit}
 .workspace-body .site-header{background:#f9f9f6}
@@ -322,8 +322,8 @@
 @media(max-width:390px){.chat-room-header .btn{white-space:normal}.chat-moderation-actions .btn{flex:1}.chat-contract-row{flex-wrap:wrap}.chat-contract-row strong{max-width:100%;text-align:left}}
 @media print{
  @page{size:A4;margin:17mm}
- body:has(#freelanzo-print-sheet) > :not(#freelanzo-print-sheet){display:none!important}
- body:has(#freelanzo-print-sheet){background:white!important;color:black!important}
+ body:has(#veyro-print-sheet) > :not(#veyro-print-sheet){display:none!important}
+ body:has(#veyro-print-sheet){background:white!important;color:black!important}
  .print-contract-sheet{display:block!important;position:static;color:#111;background:white;padding:0;max-width:100%;font-family:Arial,sans-serif}
  .print-contract-sheet h1{font-size:24px;line-height:1.3;border-bottom:2px solid #111;padding-bottom:12px}
  .print-contract-sheet h2{font-size:15px}
@@ -333,6 +333,3 @@
 
 .chat-shell{--muted:#555950}
 html[data-theme="dark"] .chat-shell{--muted:#bcbfb6}
-
-/* Long user-provided hostnames must not overflow portfolio cards. */
-.portfolio-actions a, .public-project-link { overflow-wrap: anywhere; word-break: break-word; }

@@ -1,0 +1,1 @@
+Phase 4.3 Firestore Emulator tests are available in firestore-rules.test.mjs. Run npm install and npm run test:rules (requires Node.js and Java). Tests use a local emulator, not your real Firestore database. The tests include denial of reports.
